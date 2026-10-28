@@ -4,7 +4,7 @@ Goal: become an **applied AI engineer** (building LLM and agent products: RAG, t
 
 Starting point: zero AI knowledge. Each stage has a "done when" check, so skip ahead wherever you already pass it.
 
-## [Stage 1: What AI actually is (~2 weeks)](/01_what_ai_actually_is/)
+## [Stage 1: What AI actually is (~2 weeks)](/01_what_ai_actually_is/NOTES.md)
 
 - Intuition for machine learning: models learn patterns from data, training vs inference, loss, gradient descent, what a neural network is.
 - Keep math at intuition level (vectors, dot products, basic probability).
