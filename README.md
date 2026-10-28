@@ -4,7 +4,7 @@ Goal: become an **applied AI engineer** (building LLM and agent products: RAG, t
 
 Starting point: zero AI knowledge. Each stage has a "done when" check, so skip ahead wherever you already pass it.
 
-## [Stage 1: What AI actually is (~2 weeks)](/01_what_ai_actually_is/NOTES.md)
+## [Stage 1: What AI actually is (~3 days)](/01_what_ai_actually_is/NOTES.md)
 
 - Intuition for machine learning: models learn patterns from data, training vs inference, loss, gradient descent, what a neural network is.
 - Keep math at intuition level (vectors, dot products, basic probability).
@@ -24,9 +24,22 @@ Starting point: zero AI knowledge. Each stage has a "done when" check, so skip a
     - Embeddings: turning things into vectors where similarity means closeness
 - **Done when:** you can explain how a model "learns" and what an embedding is, without jargon.
 
-## Stage 2: How LLMs work (~3 weeks)
+## [Stage 2: How LLMs work (~2 weeks)](/02_how_llms_work/NOTES.md)
 
 - Tokens, attention (intuition only), pretraining vs fine-tuning vs RLHF, context windows, temperature and sampling, why models hallucinate, what they can't do.
+- Topics covered:
+    - Tokens and tokenization (why models don’t see words)
+    - Language modeling: predicting the next token
+    - Why context matters: the problem attention solves
+    - Attention (intuition only: each token deciding which other tokens to focus on)
+    - The transformer at a high level (layers of attention plus feed-forward, no math)
+    - Pretraining: what the model learns from internet-scale text
+    - Fine-tuning and instruction tuning: turning a text predictor into an assistant
+    - RLHF: learning from human preferences (intuition only)
+    - Context window and why long contexts degrade
+    - Sampling: temperature, top-p, why outputs vary
+    - Hallucination: why it happens
+What LLMs can’t do on their own: no live knowledge, no memory between chats, no actions without tools
 - **Done when:** you can explain why the same prompt gives different answers, why long contexts degrade, and why a model can't "look something up" by itself.
 
 ## Stage 3: Using LLMs well (~3 weeks)
