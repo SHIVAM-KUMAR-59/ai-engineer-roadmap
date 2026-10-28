@@ -4,24 +4,24 @@ Goal: become an **applied AI engineer** (building LLM and agent products: RAG, t
 
 Starting point: zero AI knowledge. Each stage has a "done when" check, so skip ahead wherever you already pass it.
 
-## Stage 1: What AI actually is (~2 weeks)
+## [Stage 1: What AI actually is (~2 weeks)](/01_what_ai_actually_is/)
 
 - Intuition for machine learning: models learn patterns from data, training vs inference, loss, gradient descent, what a neural network is.
 - Keep math at intuition level (vectors, dot products, basic probability).
 - Topics covered:
-    1. What machine learning is: learning from data vs hand-written rules
-    2. Training vs inference
-    3. Supervised vs unsupervised learning (just the idea)
-    4. Vectors and dot products (the only math you need up front)
-    5. Basic probability intuition
-    6. A model as a function with adjustable parameters
-    7. Loss function: how a model measures “how wrong”
-    8. Gradient descent: nudging parameters to reduce loss
-    9. Backpropagation (intuition only)
-    10. What a neuron and a neural network are
-    11. Activation functions (why they exist)
-    12. Overfitting vs underfitting, train/validation/test splits
-    13. Embeddings: turning things into vectors where similarity means closeness
+    - What machine learning is: learning from data vs hand-written rules
+    - Training vs inference
+    - Supervised vs unsupervised learning (just the idea)
+    - Vectors and dot products (the only math you need up front)
+    - Basic probability intuition
+    - A model as a function with adjustable parameters
+    - Loss function: how a model measures “how wrong”
+    - Gradient descent: nudging parameters to reduce loss
+    - Backpropagation (intuition only)
+    - What a neuron and a neural network are
+    - Activation functions (why they exist)
+    - Overfitting vs underfitting, train/validation/test splits
+    - Embeddings: turning things into vectors where similarity means closeness
 - **Done when:** you can explain how a model "learns" and what an embedding is, without jargon.
 
 ## Stage 2: How LLMs work (~3 weeks)
