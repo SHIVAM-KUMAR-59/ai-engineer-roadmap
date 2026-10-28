@@ -147,7 +147,7 @@ MSE is useful, but its sensitivity to large errors can be undesirable in some ap
 
 Cross-entropy is widely used for classification. It penalizes a model when it assigns low probability to the correct class.
 
-For a binary target \(y\in\{0,1\}\) and predicted probability \(p\) for class 1:
+For a binary target `y ∈ {0, 1}` and predicted probability \(p\) for class 1:
 
 `L = −[y × log(p) + (1 − y) × log(1 − p)]`
 
