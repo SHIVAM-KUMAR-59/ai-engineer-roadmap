@@ -1,0 +1,64 @@
+# AI Engineer Roadmap
+
+Goal: become an **applied AI engineer** (building LLM and agent products: RAG, tool use, evals, reliability) with strong backend skills as the differentiator. FDE-style skills (customer-facing communication, scoping) get layered on at the end.
+
+Starting point: zero AI knowledge. Each stage has a "done when" check, so skip ahead wherever you already pass it.
+
+## Stage 1: What AI actually is (~2 weeks)
+
+- Intuition for machine learning: models learn patterns from data, training vs inference, loss, gradient descent, what a neural network is.
+- Keep math at intuition level (vectors, dot products, basic probability).
+- Topics covered:
+    1. What machine learning is: learning from data vs hand-written rules
+    2. Training vs inference
+    3. Supervised vs unsupervised learning (just the idea)
+    4. Vectors and dot products (the only math you need up front)
+    5. Basic probability intuition
+    6. A model as a function with adjustable parameters
+    7. Loss function: how a model measures “how wrong”
+    8. Gradient descent: nudging parameters to reduce loss
+    9. Backpropagation (intuition only)
+    10. What a neuron and a neural network are
+    11. Activation functions (why they exist)
+    12. Overfitting vs underfitting, train/validation/test splits
+    13. Embeddings: turning things into vectors where similarity means closeness
+- **Done when:** you can explain how a model "learns" and what an embedding is, without jargon.
+
+## Stage 2: How LLMs work (~3 weeks)
+
+- Tokens, attention (intuition only), pretraining vs fine-tuning vs RLHF, context windows, temperature and sampling, why models hallucinate, what they can't do.
+- **Done when:** you can explain why the same prompt gives different answers, why long contexts degrade, and why a model can't "look something up" by itself.
+
+## Stage 3: Using LLMs well (~3 weeks)
+
+- Prompting, system prompts, structured outputs (JSON schemas), tool calling, streaming, handling model errors.
+- **Build:** a small CLI tool that takes messy text and returns validated JSON, with retries on bad output.
+- **Done when:** you can get reliable structured output and explain how tool calling works under the hood.
+
+## Stage 4: RAG (~4 weeks)
+
+- Embeddings and vector search, chunking, hybrid search (keyword plus vector), reranking, retrieval metrics (recall@k).
+- **Build:** a question-answering app over a real document set where you measure retrieval quality, not just eyeball answers.
+- **Done when:** you can say why a wrong answer happened (bad retrieval vs bad generation) and fix it with data.
+
+## Stage 5: Agents (~5 weeks)
+
+- The agent loop, planning, tool design, memory, multi-step failure modes, and when not to use an agent.
+- **Build:** one agent that does a real task end to end, with logging of every step.
+- **Done when:** you know why agents fail (looping, tool misuse, context drift) and have handled each in code.
+
+## Stage 6: Evals and observability (~3 weeks)
+
+- Golden datasets, LLM-as-judge and its biases, regression testing, tracing, cost and latency tracking.
+- **Apply:** add an eval suite to your Stage 4 and Stage 5 projects.
+- This stage separates strong candidates from demo builders.
+
+## Stage 7: Production and flagship
+
+- Caching, model routing, rate limits, prompt-injection defense, fallbacks, queues for long-running agent work.
+- **Build:** one flagship system combining everything (the durable agent runtime is the strongest candidate), with benchmarks and a written post-mortem of what broke.
+
+## Stage 8: Interview mode
+
+- AI system design practice, mock interviews, DSA maintenance.
+- FDE bridge: explain your project to non-engineers, practice scoping a vague problem out loud, do live demos.
