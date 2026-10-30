@@ -1,0 +1,27 @@
+Backend Engineer Intern
+Acme Technologies
+Location: Bengaluru, India
+Work mode: Hybrid
+Duration: 6 months
+
+We are looking for a Backend Engineer Intern to join our engineering team.
+
+Requirements:
+- Proficiency in Python and SQL
+- Familiarity with FastAPI or Flask
+- Understanding of REST APIs and Git
+- Knowledge of PostgreSQL
+
+Nice to have:
+- Experience with Docker
+- Familiarity with Redis
+
+Responsibilities:
+- Build and maintain backend APIs
+- Write unit tests
+- Collaborate with frontend engineers
+- Debug application issues
+
+Experience: 0–1 years
+Employment type: Internship
+Stipend: ₹25,000 per month

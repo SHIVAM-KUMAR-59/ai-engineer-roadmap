@@ -1,0 +1,8 @@
+Today I learned how Python dictionaries work.
+
+A dictionary stores key-value pairs. You can retrieve a value using its key.
+
+Example:
+user = {"name": "Shivam", "role": "developer"}
+
+Dictionaries are useful for representing structured data.

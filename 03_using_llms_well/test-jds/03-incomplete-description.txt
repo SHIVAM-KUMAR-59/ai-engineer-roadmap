@@ -1,0 +1,17 @@
+Junior Frontend Developer
+
+We're looking for someone who enjoys building intuitive web experiences.
+
+You'll work on:
+- Building reusable UI components
+- Improving accessibility
+- Fixing frontend bugs
+
+Skills:
+- JavaScript
+- React
+- CSS
+
+You'll collaborate with designers and backend engineers to ship new features.
+
+Send your portfolio and resume to our hiring team.

@@ -1,0 +1,27 @@
+🚀 WE'RE HIRING!! | SOFTWARE ENGINEER
+
+Company: NovaStack
+
+Ready to build products used by thousands of customers?
+Join our engineering team and help us scale our platform.
+
+📍 Location: Pune / Remote (India)
+
+What you'll do:
+* Design and build scalable backend services
+* Develop and maintain RESTful APIs
+* Work with product and design teams
+* Improve reliability and performance
+
+What we're looking for:
+Python, Django, PostgreSQL, Redis, Docker, AWS
+
+Bonus points if you've worked with:
+Kubernetes, Kafka, Prometheus
+
+Experience: 2+ years preferred
+Employment: Full-time
+
+Compensation: Competitive, based on experience.
+
+Apply now!

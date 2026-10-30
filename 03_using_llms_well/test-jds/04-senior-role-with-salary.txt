@@ -1,0 +1,30 @@
+Senior Software Engineer — Platform
+
+Company: CloudForge
+Location: Hyderabad, India
+Work arrangement: On-site
+Employment type: Full-time
+
+About the role:
+We need an experienced engineer to design reliable distributed systems and improve our infrastructure.
+
+Requirements:
+- 5+ years of software engineering experience
+- Strong Go programming skills
+- Experience with distributed systems
+- PostgreSQL and Redis
+- Familiarity with Kubernetes
+
+Preferred:
+- Kafka
+- Prometheus
+- Experience operating high-traffic production systems
+
+Responsibilities:
+- Design distributed backend services
+- Improve system reliability and observability
+- Review code and mentor engineers
+- Investigate production incidents
+- Optimize database performance
+
+Compensation: INR 30–45 LPA
