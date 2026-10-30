@@ -45,6 +45,17 @@ What LLMs can’t do on their own: no live knowledge, no memory between chats, n
 ## Stage 3: Using LLMs well (~3 weeks)
 
 - Prompting, system prompts, structured outputs (JSON schemas), tool calling, streaming, handling model errors.
+- Topics covered:
+    - The API call anatomy: messages, roles (system, user, assistant), max tokens, stop conditions
+    - System prompts vs user prompts: what each is for
+    - Prompting fundamentals: clear instructions, examples (few-shot), giving the model room to reason
+    - Why prompts fail: ambiguity, conflicting instructions, missing context
+    - Structured outputs: asking for JSON, schemas, and why the model can still break them
+    - Validating outputs in code (Pydantic or Zod) and retrying on failure
+    - Tool calling: how the model requests a function, how your app runs it and returns the result
+    - Designing good tools: clear names, descriptions and parameters (the model only sees the description)
+    - Errors and limits: rate limits, timeouts, retries with backoff, malformed output
+    - Cost basics: tokens in vs out, why long prompts get expensive, prompt caching (idea only)
 - **Build:** a small CLI tool that takes messy text and returns validated JSON, with retries on bad output.
 - **Done when:** you can get reliable structured output and explain how tool calling works under the hood.
 
