@@ -42,7 +42,7 @@ Starting point: zero AI knowledge. Each stage has a "done when" check, so skip a
 What LLMs can’t do on their own: no live knowledge, no memory between chats, no actions without tools
 - **Done when:** you can explain why the same prompt gives different answers, why long contexts degrade, and why a model can't "look something up" by itself.
 
-## Stage 3: Using LLMs well (~3 weeks)
+## [Stage 3: Using LLMs well (~3 weeks)](/03_using_llms_well/NOTES.md)
 
 - Prompting, system prompts, structured outputs (JSON schemas), tool calling, streaming, handling model errors.
 - Topics covered:
