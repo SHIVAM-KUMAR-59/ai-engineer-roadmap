@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What index types does PostgreSQL support, and when should B-tree indexes be used?",
+    "expected_sources": [
+      "index-types.md"
+    ],
+    "expected_answer_points": [
+      "PostgreSQL supports B-tree, Hash, GiST, SP-GiST, GIN, and BRIN indexes, along with the bloom extension.",
+      "B-tree is the default index type.",
+      "B-tree indexes support equality and range queries.",
+      "B-tree indexes can help retrieve rows in sorted order."
+    ]
+  },
+  {
+    "question": "How do multicolumn indexes work in PostgreSQL, and why does column order matter?",
+    "expected_sources": [
+      "multicolumn-indexes.md"
+    ],
+    "expected_answer_points": [
+      "A multicolumn index indexes multiple columns in a single index structure.",
+      "For B-tree indexes, leading columns strongly influence which query conditions can efficiently use the index.",
+      "Column order should reflect common query patterns.",
+      "Multicolumn indexes should be used selectively because they increase storage and maintenance costs."
+    ]
+  },
+  {
+    "question": "What is a partial index in PostgreSQL, and when is it useful?",
+    "expected_sources": [
+      "partial-indexes.md"
+    ],
+    "expected_answer_points": [
+      "A partial index contains entries only for rows satisfying a specified predicate.",
+      "Partial indexes can reduce index size when only a subset of rows is relevant to common queries.",
+      "The query planner can use the index when it can establish that the query condition implies the index predicate.",
+      "Partial indexes can reduce index maintenance overhead compared with indexing every row."
+    ]
+  },
+  {
+    "question": "How do indexes on expressions work in PostgreSQL, and what are their trade-offs?",
+    "expected_sources": [
+      "indexes-expressions.md"
+    ],
+    "expected_answer_points": [
+      "An expression index stores the result of a function or expression computed from table columns.",
+      "An index on lower(column) can accelerate matching case-insensitive expressions such as lower(column) = value.",
+      "Expression indexes require extra computation during inserts and relevant updates.",
+      "Expression values are stored in the index, so they do not need to be recomputed during an indexed search."
+    ]
+  },
+  {
+    "question": "What is an index-only scan in PostgreSQL, and when can it avoid accessing the table?",
+    "expected_sources": [
+      "index-only-scans.md"
+    ],
+    "expected_answer_points": [
+      "An index-only scan can return query results using index data without retrieving corresponding table rows when the required columns are available in the index.",
+      "Visibility information can determine whether a heap access is needed.",
+      "The visibility map helps PostgreSQL determine whether table pages are all-visible.",
+      "Index-only scans are most beneficial when many heap accesses can be avoided."
+    ]
+  }
+]

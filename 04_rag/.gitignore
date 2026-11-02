@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Environment variables and API keys
+.env
+.env.*
+
+# Generated index
+index/
+
+# Test and tooling caches
+.pytest_cache/
+.ruff_cache/
