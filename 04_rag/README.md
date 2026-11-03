@@ -71,8 +71,8 @@ python eval.py
 |---|---|---|
 | V1 | Fixed-size chunking, vector embeddings, cosine similarity, top-5 retrieval, answer generation | Complete |
 | V2 | Compare fixed chunk sizes, overlap, and embedding truncation | Complete |
-| V3 | Add BM25 and compare keyword-only against vector-only retrieval | Next |
-| V4 | Combine BM25 and vector rankings using Reciprocal Rank Fusion (RRF) | Planned |
+| V3 | Add BM25 and compare keyword-only against vector-only retrieval | Complete |
+| V4 | Combine BM25 and vector rankings using Reciprocal Rank Fusion (RRF) | Next |
 | V5 | Rerank top 20–30 hybrid candidates with a cross-encoder; retain top 5 | Planned |
 | V6 | Classify and analyze failures across the retrieval and generation pipeline | Planned |
 
@@ -125,6 +125,46 @@ Selected **150 tokens with 30 tokens of overlap** as the current chunking baseli
 This configuration provided the best balance between retrieval quality and embedding input constraints among the three tested configurations.
 
 **Evaluation note:** The dataset contained five questions, each associated with one expected source document. Precision was calculated at the source-document level, counting each retrieved chunk from the expected document as relevant. These results are preliminary and require validation with a larger evaluation dataset.
+
+## V3 — BM25 Keyword Retrieval
+
+Implemented BM25 (Best Matching 25) keyword-based retrieval using the `rank-bm25` library and compared it against the existing vector retrieval baseline.
+
+### Implementation
+
+- Added a separate `BM25Retriever` implementation.
+- Used regular-expression-based tokenization to convert text into lowercase word tokens.
+- Built a BM25 index over the existing document chunks.
+- Used the same 150-token chunk size and 30-token overlap as vector retrieval.
+- Evaluated both retrievers using the same five questions and source-document-level metrics.
+
+### Experimental Results
+
+| Metric | Vector Retrieval | BM25 Retrieval |
+|---|---:|---:|
+| Recall@5 | 1.000 | 0.800 |
+| Precision@5 | 0.520 | 0.360 |
+| MRR | 1.000 | 0.507 |
+
+### Observations
+
+- **Vector retrieval performed better overall**, achieving perfect Recall@5 and MRR across the five evaluation questions.
+- **BM25 failed to retrieve the expected source for the multicolumn-index question** within the top five results.
+- **BM25 performed well on partial-index queries**, achieving Precision@5 of 0.60.
+- BM25 sometimes retrieved multiple chunks from the same source document, reducing source diversity in the top-five results.
+- The experiment demonstrates that keyword matching and semantic similarity have different retrieval strengths.
+
+### Conclusion
+
+Vector retrieval outperformed standalone BM25 on the current evaluation dataset.
+
+However, BM25 remains valuable because exact keyword matching can complement semantic retrieval, particularly for technical terminology.
+
+These results motivate the next experiment: **V4 — Hybrid Retrieval**, combining BM25 and vector search using Reciprocal Rank Fusion (RRF).
+
+### Evaluation Note
+
+Results are based on five questions and source-document-level relevance labels. They are preliminary and should not be treated as evidence of general retrieval superiority.
 
 ## V6 — Failure Categories
 

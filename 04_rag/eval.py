@@ -4,6 +4,7 @@ from pathlib import Path
 from src.docs_qa.embedder import Embedder
 from src.docs_qa.loader import load_documents
 from src.docs_qa.retriever import Retriever
+from src.docs_qa.bm25_retriever import BM25Retriever
 
 
 BASE_DIR = Path(__file__).parent
@@ -27,13 +28,14 @@ def measure_truncation(chunks, embedder):
     print(f"Truncation risk: {exceeding / len(lengths) * 100:.1f}%")
 
 
-def load_retriever(chunk_size: int, overlap: int) -> Retriever:
+def load_retriever(chunk_size: int, overlap: int):
     print("\n[1/4] Loading documents and creating chunks...", flush=True)
 
     embedder = Embedder()
     print("      Embedder loaded.", flush=True)
 
     chunks = load_documents(DATA_DIR, chunk_size, overlap)
+    bm25_retriever = BM25Retriever(chunks)
 
     print(f"      Created {len(chunks)} chunks.", flush=True)
     measure_truncation(chunks, embedder)
@@ -46,7 +48,7 @@ def load_retriever(chunk_size: int, overlap: int) -> Retriever:
     retriever = Retriever(chunks, embeddings, embedder)
     print("      Retriever ready.", flush=True)
 
-    return retriever
+    return retriever, bm25_retriever
 
 
 def evaluate_question(retriever, item: dict) -> dict:
@@ -87,22 +89,34 @@ def main():
     with DATASET_PATH.open("r", encoding="utf-8") as file:
         dataset = json.load(file)
 
-    configurations = [
-        (500, 100),
-        (200, 40),
-        (150, 30),
-    ]
+    if not dataset:
+        print("Evaluation dataset is empty.")
+        return
+
+    chunk_size = 150
+    overlap = 30
+
+    print(f"\n========== Chunking: {chunk_size}/{overlap} ==========")
+
+    vector_retriever, bm25_retriever = load_retriever(
+        chunk_size, overlap
+    )
+
+    retrievers = {
+        "vector": vector_retriever,
+        "bm25": bm25_retriever,
+    }
 
     all_results = {}
-    for chunk_size, overlap in configurations:
-        print(f"\n========== Chunking: {chunk_size}/{overlap} ==========")
 
-        retriever = load_retriever(chunk_size, overlap)
+    for name, retriever in retrievers.items():
+        print(f"\n========== {name.upper()} RETRIEVAL ==========")
+
         results = []
 
         for index, item in enumerate(dataset, start=1):
             print(
-                f"\n[4/4] Evaluating question {index}/{len(dataset)}...",
+                f"\nEvaluating question {index}/{len(dataset)}...",
                 flush=True,
             )
 
@@ -117,28 +131,34 @@ def main():
             print(f"Reciprocal rank: {result['reciprocal_rank']:.2f}")
 
         count = len(results)
-        if count == 0:
-            print("Evaluation dataset is empty.")
-            return
 
-        print("\n========== Overall Results ==========")
+        summary = {
+            "mean_recall_at_5": sum(
+                r["recall_at_5"] for r in results
+            ) / count,
+            "mean_precision_at_5": sum(
+                r["precision_at_5"] for r in results
+            ) / count,
+            "mrr": sum(
+                r["reciprocal_rank"] for r in results
+            ) / count,
+        }
+
+        print(f"\n========== {name.upper()} SUMMARY ==========")
         print(f"Questions evaluated: {count}")
-        print(
-            f"Mean Recall@5: "
-            f"{sum(r['recall_at_5'] for r in results) / count:.3f}"
-        )
-        print(
-            f"Mean Precision@5: "
-            f"{sum(r['precision_at_5'] for r in results) / count:.3f}"
-        )
-        print(
-            f"MRR: "
-            f"{sum(r['reciprocal_rank'] for r in results) / count:.3f}"
-        )
+        print(f"Mean Recall@5: {summary['mean_recall_at_5']:.3f}")
+        print(f"Mean Precision@5: {summary['mean_precision_at_5']:.3f}")
+        print(f"MRR: {summary['mrr']:.3f}")
 
-        all_results[f"{chunk_size}_{overlap}"] = results
+        all_results[name] = {
+            "chunk_size": chunk_size,
+            "overlap": overlap,
+            "questions": results,
+            "summary": summary,
+        }
 
     output_path = BASE_DIR / "evaluations" / "results.json"
+
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(all_results, file, indent=2, ensure_ascii=False)
 
