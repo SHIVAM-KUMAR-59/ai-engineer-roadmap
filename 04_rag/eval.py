@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from src.docs_qa.embedder import Embedder
-from src.docs_qa.chunker import chunk_document
+from src.docs_qa.loader import load_documents
 from src.docs_qa.retriever import Retriever
 
 
@@ -32,24 +32,8 @@ def load_retriever(chunk_size: int, overlap: int) -> Retriever:
 
     embedder = Embedder()
     print("      Embedder loaded.", flush=True)
-    chunks = []
 
-    files = list(DATA_DIR.glob("*.md"))
-    print("Markdown files found:", len(files), flush=True)
-
-    for file in DATA_DIR.glob("*.md"):
-        print("Loading:", file.name, flush=True)
-        print("Reading file...", flush=True)
-        document_text = file.read_text(encoding="utf-8")
-
-        print(f"Read {len(document_text)} characters.", flush=True)
-        print("Chunking file...", flush=True)
-        file_chunks = chunk_document(
-            document_text, file.name, chunk_size, overlap
-        )
-
-        print(f"file: {file.name} chunked successfully")
-        chunks.extend(file_chunks)
+    chunks = load_documents(DATA_DIR, chunk_size, overlap)
 
     print(f"      Created {len(chunks)} chunks.", flush=True)
     measure_truncation(chunks, embedder)
