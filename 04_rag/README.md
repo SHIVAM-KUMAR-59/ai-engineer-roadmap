@@ -8,10 +8,18 @@ A RAG application that answers questions about PostgreSQL documentation. This pr
 - [Current Stack](#current-stack)
 - [Version Roadmap](#version-roadmap)
 - [Experiment Observations](#experiment-observations)
+- [V2 — Chunking Experiments](#v2--chunking-experiments)
+- [V6 — Failure Categories](#v6--failure-categories)
 
 ## Project Setup
 
-**Requirements:** Python 3.10+, a Groq API key, and internet access.
+### Requirements
+
+- Python 3.10+
+- Groq API key
+- Internet access
+
+### Installation
 
 ```bash
 # Create and activate a virtual environment
@@ -19,7 +27,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # Install dependencies
-pip install numpy tiktoken sentence-transformers groq python-dotenv
+pip install numpy sentence-transformers groq python-dotenv
 ```
 
 Create a `.env` file in the project root:
@@ -28,15 +36,15 @@ Create a `.env` file in the project root:
 API_KEY=your_groq_api_key
 ```
 
-Run the application:
+### Run the application
 
 ```bash
 python main.py
 ```
 
-The application downloads the documentation if no Markdown files exist in `data/`. It then chunks the documents, generates embeddings in memory, and starts the interactive QA loop.
+The application downloads the PostgreSQL documentation if no Markdown files exist in `data/`. It then chunks the documents, generates embeddings in memory, and starts the interactive QA loop.
 
-Run the evaluation script with:
+Run the evaluation script:
 
 ```bash
 python eval.py
@@ -48,9 +56,10 @@ python eval.py
 |---|---|
 | Language | Python |
 | Documents | PostgreSQL Markdown documentation |
-| Chunking | `tiktoken`, 500 tokens, 100-token overlap |
+| Chunking | Fixed-size, 150 tokens, 30-token overlap |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
 | Embedding dimensions | 384 |
+| Embedding input limit | 256 tokens |
 | Vector search | NumPy cosine similarity |
 | Retrieval | Top-5 chunks |
 | Generation | Groq API — `openai/gpt-oss-20b` |
@@ -60,12 +69,12 @@ python eval.py
 
 | Version | Approach | Status |
 |---|---|---|
-| V1 | Fixed-size chunks, vector embeddings, cosine similarity, top-5 retrieval, answer generation | Complete |
-| V2 | Compare chunk sizes, overlap, and structure-aware chunking | Planned |
-| V3 | Add BM25 and compare keyword-only against vector-only retrieval | Planned |
+| V1 | Fixed-size chunking, vector embeddings, cosine similarity, top-5 retrieval, answer generation | Complete |
+| V2 | Compare fixed chunk sizes, overlap, and embedding truncation | Complete |
+| V3 | Add BM25 and compare keyword-only against vector-only retrieval | Next |
 | V4 | Combine BM25 and vector rankings using Reciprocal Rank Fusion (RRF) | Planned |
 | V5 | Rerank top 20–30 hybrid candidates with a cross-encoder; retain top 5 | Planned |
-| V6 | Classify and analyze failures across the pipeline | Planned |
+| V6 | Classify and analyze failures across the retrieval and generation pipeline | Planned |
 
 ## Experiment Observations
 
@@ -73,26 +82,58 @@ Use the same evaluation questions across versions wherever possible. Record retr
 
 | Version | Recall@5 | Precision@5 | MRR | Answer Quality / Observations |
 |---|---:|---:|---:|---|
-| V1 | 1.000 | 0.280 | 1.000 | Baseline: expected source found for all five questions; inspect irrelevant chunks and generated answers. |
-| V2 | — | — | — | Pending chunking experiments. |
-| V3 | — | — | — | Pending BM25 vs. vector comparison. |
-| V4 | — | — | — | Pending hybrid retrieval experiment. |
-| V5 | — | — | — | Pending cross-encoder reranking experiment. |
-| V6 | — | — | — | Pending failure classification and analysis. |
+| V1 | 1.000 | 0.280 | 1.000 | Initial vector retrieval baseline |
+| V2 (500/100) | 1.000 | 0.280 | 1.000 | 89.2% embedding truncation risk |
+| V2 (200/40) | 1.000 | 0.520 | 0.867 | 20.7% embedding truncation risk |
+| V2 (150/30) | 1.000 | 0.520 | 1.000 | 5.2% embedding truncation risk; selected baseline |
+| V3 | — | — | — | Pending BM25 experiment |
+| V4 | — | — | — | Pending hybrid retrieval |
+| V5 | — | — | — | Pending cross-encoder reranking |
+| V6 | — | — | — | Pending failure analysis |
 
-**Metric definitions**
-- **Recall@5:** Whether relevant passages appear in the top five results.
-- **Precision@5:** Fraction of the top five results that are relevant.
-- **MRR:** Reciprocal rank of the first relevant result, averaged across questions.
+### Metric Definitions
 
-The V1 results come from an initial five-question evaluation using expected source filenames as the relevance criterion. They are preliminary and do not measure answer correctness directly. Passage-level labels are needed for more reliable precision measurements.
+- **Recall@5:** Fraction of expected source documents represented in the top five retrieved chunks.
+- **Precision@5:** Fraction of the top five retrieved chunks belonging to an expected source document.
+- **MRR (Mean Reciprocal Rank):** Average reciprocal rank of the first relevant result across evaluation questions.
 
-### V6 Failure Categories
+**Evaluation note:** The initial dataset contains five questions, each associated with one expected source document. Precision is calculated at the source-document level, counting every retrieved chunk from the expected document as relevant. These metrics are preliminary and do not directly measure answer correctness. Passage-level relevance labels and a larger evaluation dataset are needed for more reliable measurements.
 
-1. **Not retrieved:** The relevant passage was not found.
-2. **Ranked low:** The passage was retrieved but did not reach the final top five.
-3. **Model ignored evidence:** Relevant context was supplied, but the answer was incorrect or unsupported.
-4. **Unanswerable:** The available documentation did not provide enough evidence.
+## V2 — Chunking Experiments
+
+Compared three fixed-size chunking configurations to evaluate their impact on retrieval quality and embedding truncation.
+
+### Experimental Results
+
+| Chunk Size / Overlap | Total Chunks | Recall@5 | Precision@5 | MRR | Truncation Risk |
+|:---|---:|---:|---:|---:|---:|
+| 500 / 100 | 74 | 1.00 | 0.28 | 1.00 | 89.2% |
+| 200 / 40 | 174 | 1.00 | 0.52 | 0.87 | 20.7% |
+| 150 / 30 | 230 | 1.00 | 0.52 | 1.00 | 5.2% |
+
+### Observations
+
+- **500/100:** Produced fewer chunks, but 89.2% exceeded the embedding model's 256-token input limit, resulting in substantial truncation.
+- **200/40:** Improved precision from 0.28 to 0.52 and reduced truncation risk to 20.7%.
+- **150/30:** Achieved the same precision as 200/40, perfect Recall@5 and MRR, and the lowest truncation risk at 5.2%.
+- Smaller chunks improved retrieval precision while reducing the amount of content lost through embedding-model truncation.
+
+### Conclusion
+
+Selected **150 tokens with 30 tokens of overlap** as the current chunking baseline.
+
+This configuration provided the best balance between retrieval quality and embedding input constraints among the three tested configurations.
+
+**Evaluation note:** The dataset contained five questions, each associated with one expected source document. Precision was calculated at the source-document level, counting each retrieved chunk from the expected document as relevant. These results are preliminary and require validation with a larger evaluation dataset.
+
+## V6 — Failure Categories
+
+The following categories will be used to classify retrieval and generation failures:
+
+1. **Not retrieved:** The relevant passage was not found in the retrieved results.
+2. **Ranked low:** The relevant passage was retrieved but did not reach the final top five.
+3. **Model ignored evidence:** Relevant context was supplied, but the generated answer was incorrect or unsupported.
+4. **Unanswerable:** The available documentation did not provide enough evidence to answer the question.
 
 ---
 

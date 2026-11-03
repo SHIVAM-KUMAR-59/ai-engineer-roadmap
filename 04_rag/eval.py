@@ -2,8 +2,7 @@ import json
 from pathlib import Path
 
 from src.docs_qa.embedder import Embedder
-from src.docs_qa.index_store import load_index, save_index
-from src.docs_qa.loader import load_documents
+from src.docs_qa.chunker import chunk_document
 from src.docs_qa.retriever import Retriever
 
 
@@ -14,20 +13,56 @@ DATASET_PATH = BASE_DIR / "evaluations" / "qa_dataset.json"
 TOP_K = 5
 
 
-def load_retriever() -> Retriever:
-    embeddings_path = INDEX_DIR / "embeddings.npy"
-    chunks_path = INDEX_DIR / "chunks.json"
+def measure_truncation(chunks, embedder):
+    lengths = [
+        len(embedder.model.tokenizer.encode(chunk.text, add_special_tokens=True))
+        for chunk in chunks
+    ]
+
+    limit = embedder.model.max_seq_length
+    exceeding = sum(length > limit for length in lengths)
+
+    print(f"Total chunks: {len(lengths)}")
+    print(f"Chunks exceeding {limit} tokens: {exceeding}")
+    print(f"Truncation risk: {exceeding / len(lengths) * 100:.1f}%")
+
+
+def load_retriever(chunk_size: int, overlap: int) -> Retriever:
+    print("\n[1/4] Loading documents and creating chunks...", flush=True)
 
     embedder = Embedder()
+    print("      Embedder loaded.", flush=True)
+    chunks = []
 
-    if embeddings_path.exists() and chunks_path.exists():
-        chunks, embeddings = load_index(INDEX_DIR)
-    else:
-        chunks = load_documents(DATA_DIR)
-        embeddings = embedder.embed_chunks(chunks)
-        save_index(chunks, embeddings, INDEX_DIR)
+    files = list(DATA_DIR.glob("*.md"))
+    print("Markdown files found:", len(files), flush=True)
 
-    return Retriever(chunks, embeddings, embedder)
+    for file in DATA_DIR.glob("*.md"):
+        print("Loading:", file.name, flush=True)
+        print("Reading file...", flush=True)
+        document_text = file.read_text(encoding="utf-8")
+
+        print(f"Read {len(document_text)} characters.", flush=True)
+        print("Chunking file...", flush=True)
+        file_chunks = chunk_document(
+            document_text, file.name, chunk_size, overlap
+        )
+
+        print(f"file: {file.name} chunked successfully")
+        chunks.extend(file_chunks)
+
+    print(f"      Created {len(chunks)} chunks.", flush=True)
+    measure_truncation(chunks, embedder)
+
+    print("[2/4] Generating embeddings...", flush=True)
+    embeddings = embedder.embed_chunks(chunks)
+    print(f"      Embeddings generated: {embeddings.shape}", flush=True)
+
+    print("[3/4] Building retriever...", flush=True)
+    retriever = Retriever(chunks, embeddings, embedder)
+    print("      Retriever ready.", flush=True)
+
+    return retriever
 
 
 def evaluate_question(retriever, item: dict) -> dict:
@@ -68,43 +103,60 @@ def main():
     with DATASET_PATH.open("r", encoding="utf-8") as file:
         dataset = json.load(file)
 
-    retriever = load_retriever()
-    results = []
+    configurations = [
+        (500, 100),
+        (200, 40),
+        (150, 30),
+    ]
 
-    for item in dataset:
-        result = evaluate_question(retriever, item)
-        results.append(result)
+    all_results = {}
+    for chunk_size, overlap in configurations:
+        print(f"\n========== Chunking: {chunk_size}/{overlap} ==========")
 
-        print(f"\nQuestion: {result['question']}")
-        print(f"Expected sources: {result['expected_sources']}")
-        print(f"Retrieved sources: {result['retrieved_sources']}")
-        print(f"Recall@5: {result['recall_at_5']:.2f}")
-        print(f"Precision@5: {result['precision_at_5']:.2f}")
-        print(f"Reciprocal rank: {result['reciprocal_rank']:.2f}")
+        retriever = load_retriever(chunk_size, overlap)
+        results = []
 
-    count = len(results)
-    if count == 0:
-        print("Evaluation dataset is empty.")
-        return
+        for index, item in enumerate(dataset, start=1):
+            print(
+                f"\n[4/4] Evaluating question {index}/{len(dataset)}...",
+                flush=True,
+            )
 
-    print("\n========== Overall Results ==========")
-    print(f"Questions evaluated: {count}")
-    print(
-        f"Mean Recall@5: "
-        f"{sum(r['recall_at_5'] for r in results) / count:.3f}"
-    )
-    print(
-        f"Mean Precision@5: "
-        f"{sum(r['precision_at_5'] for r in results) / count:.3f}"
-    )
-    print(
-        f"MRR: "
-        f"{sum(r['reciprocal_rank'] for r in results) / count:.3f}"
-    )
+            result = evaluate_question(retriever, item)
+            results.append(result)
+
+            print(f"\nQuestion: {result['question']}")
+            print(f"Expected sources: {result['expected_sources']}")
+            print(f"Retrieved sources: {result['retrieved_sources']}")
+            print(f"Recall@5: {result['recall_at_5']:.2f}")
+            print(f"Precision@5: {result['precision_at_5']:.2f}")
+            print(f"Reciprocal rank: {result['reciprocal_rank']:.2f}")
+
+        count = len(results)
+        if count == 0:
+            print("Evaluation dataset is empty.")
+            return
+
+        print("\n========== Overall Results ==========")
+        print(f"Questions evaluated: {count}")
+        print(
+            f"Mean Recall@5: "
+            f"{sum(r['recall_at_5'] for r in results) / count:.3f}"
+        )
+        print(
+            f"Mean Precision@5: "
+            f"{sum(r['precision_at_5'] for r in results) / count:.3f}"
+        )
+        print(
+            f"MRR: "
+            f"{sum(r['reciprocal_rank'] for r in results) / count:.3f}"
+        )
+
+        all_results[f"{chunk_size}_{overlap}"] = results
 
     output_path = BASE_DIR / "evaluations" / "results.json"
     with output_path.open("w", encoding="utf-8") as file:
-        json.dump(results, file, indent=2, ensure_ascii=False)
+        json.dump(all_results, file, indent=2, ensure_ascii=False)
 
     print(f"\nDetailed results saved to {output_path}")
 

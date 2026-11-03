@@ -10,7 +10,7 @@ class Chunk:
     token_count: int
 
 
-def chunk_document(document_text: str, source_filename: str, chunk_size: int = 500, overlap: int = 100) -> list[Chunk]:
+def chunk_document(document_text: str, source_filename: str, chunk_size: int = 150, overlap: int = 30) -> list[Chunk]:
     if (chunk_size <= 0):
         raise ValueError("Chunk size must be greater than 0.")
 
@@ -19,9 +19,10 @@ def chunk_document(document_text: str, source_filename: str, chunk_size: int = 5
 
     if (overlap >= chunk_size):
         raise ValueError("Overlap must be less than chunk size.")
-    
+
     encoder = tiktoken.get_encoding("o200k_base")
     tokens = encoder.encode(document_text)
+    
     step = chunk_size - overlap
     chunks = []
 
