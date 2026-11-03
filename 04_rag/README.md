@@ -166,6 +166,36 @@ These results motivate the next experiment: **V4 — Hybrid Retrieval**, combini
 
 Results are based on five questions and source-document-level relevance labels. They are preliminary and should not be treated as evidence of general retrieval superiority.
 
+### V4 — Hybrid Retrieval with Reciprocal Rank Fusion
+
+Implemented hybrid retrieval by combining semantic vector search and BM25 keyword search using Reciprocal Rank Fusion (RRF).
+
+**Configuration**
+- Chunk size: 150 tokens
+- Overlap: 30 tokens
+- Vector retrieval: Top 10
+- BM25 retrieval: Top 10
+- RRF constant: 60
+- Final results: Top 5
+
+**Results**
+
+| Metric | Vector | BM25 | Hybrid |
+|---|---:|---:|---:|
+| Recall@5 | 1.00 | 0.80 | 1.00 |
+| Precision@5 | 0.52 | 0.36 | 0.52 |
+| MRR | 1.00 | 0.507 | 1.00 |
+
+**Observations**
+- Hybrid retrieval retained the vector retriever's overall performance.
+- RRF improved retrieval for certain queries, particularly expression indexes.
+- BM25 alone performed worse than semantic retrieval on this evaluation dataset.
+- Hybrid retrieval did not produce an overall metric improvement over vector search.
+
+**Conclusion**
+
+RRF successfully combines semantic and lexical rankings. However, the current evaluation does not demonstrate an overall improvement over vector-only retrieval. A larger, passage-level evaluation dataset is needed for stronger conclusions.
+
 ## V6 — Failure Categories
 
 The following categories will be used to classify retrieval and generation failures:

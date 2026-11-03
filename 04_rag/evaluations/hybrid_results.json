@@ -1,0 +1,275 @@
+{
+  "vector": {
+    "chunk_size": 150,
+    "overlap": 30,
+    "questions": [
+      {
+        "question": "What index types does PostgreSQL support, and when should B-tree indexes be used?",
+        "expected_sources": [
+          "index-types.md"
+        ],
+        "retrieved_sources": [
+          "index-types.md",
+          "indexes-ordering.md",
+          "index-only-scans.md",
+          "multicolumn-indexes.md",
+          "index-types.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "How do multicolumn indexes work in PostgreSQL, and why does column order matter?",
+        "expected_sources": [
+          "multicolumn-indexes.md"
+        ],
+        "retrieved_sources": [
+          "multicolumn-indexes.md",
+          "indexes-ordering.md",
+          "combining-indexes.md",
+          "multicolumn-indexes.md",
+          "unique-indexes.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "What is a partial index in PostgreSQL, and when is it useful?",
+        "expected_sources": [
+          "partial-indexes.md"
+        ],
+        "retrieved_sources": [
+          "partial-indexes.md",
+          "partial-indexes.md",
+          "partial-indexes.md",
+          "indexes-introduction.md",
+          "index-only-scans.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "How do indexes on expressions work in PostgreSQL, and what are their trade-offs?",
+        "expected_sources": [
+          "indexes-expressions.md"
+        ],
+        "retrieved_sources": [
+          "indexes-expressions.md",
+          "partial-indexes.md",
+          "indexes-expressions.md",
+          "indexes-introduction.md",
+          "indexes-introduction.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "What is an index-only scan in PostgreSQL, and when can it avoid accessing the table?",
+        "expected_sources": [
+          "index-only-scans.md"
+        ],
+        "retrieved_sources": [
+          "index-only-scans.md",
+          "index-only-scans.md",
+          "indexes-introduction.md",
+          "index-only-scans.md",
+          "index-only-scans.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.8,
+        "reciprocal_rank": 1.0
+      }
+    ],
+    "summary": {
+      "mean_recall_at_5": 1.0,
+      "mean_precision_at_5": 0.52,
+      "mrr": 1.0
+    }
+  },
+  "bm25": {
+    "chunk_size": 150,
+    "overlap": 30,
+    "questions": [
+      {
+        "question": "What index types does PostgreSQL support, and when should B-tree indexes be used?",
+        "expected_sources": [
+          "index-types.md"
+        ],
+        "retrieved_sources": [
+          "index-only-scans.md",
+          "multicolumn-indexes.md",
+          "index-types.md",
+          "index-types.md",
+          "examining-index-usage.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 0.3333333333333333
+      },
+      {
+        "question": "How do multicolumn indexes work in PostgreSQL, and why does column order matter?",
+        "expected_sources": [
+          "multicolumn-indexes.md"
+        ],
+        "retrieved_sources": [
+          "indexes-ordering.md",
+          "partial-indexes.md",
+          "constraints.md",
+          "indexes-introduction.md",
+          "combining-indexes.md"
+        ],
+        "recall_at_5": 0.0,
+        "precision_at_5": 0.0,
+        "reciprocal_rank": 0.0
+      },
+      {
+        "question": "What is a partial index in PostgreSQL, and when is it useful?",
+        "expected_sources": [
+          "partial-indexes.md"
+        ],
+        "retrieved_sources": [
+          "partial-indexes.md",
+          "partial-indexes.md",
+          "partial-indexes.md",
+          "examining-index-usage.md",
+          "examining-index-usage.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "How do indexes on expressions work in PostgreSQL, and what are their trade-offs?",
+        "expected_sources": [
+          "indexes-expressions.md"
+        ],
+        "retrieved_sources": [
+          "combining-indexes.md",
+          "partial-indexes.md",
+          "constraints.md",
+          "constraints.md",
+          "indexes-expressions.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "reciprocal_rank": 0.2
+      },
+      {
+        "question": "What is an index-only scan in PostgreSQL, and when can it avoid accessing the table?",
+        "expected_sources": [
+          "index-only-scans.md"
+        ],
+        "retrieved_sources": [
+          "index-only-scans.md",
+          "partial-indexes.md",
+          "index-only-scans.md",
+          "index-only-scans.md",
+          "partial-indexes.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0
+      }
+    ],
+    "summary": {
+      "mean_recall_at_5": 0.8,
+      "mean_precision_at_5": 0.36,
+      "mrr": 0.5066666666666666
+    }
+  },
+  "hybrid": {
+    "chunk_size": 150,
+    "overlap": 30,
+    "questions": [
+      {
+        "question": "What index types does PostgreSQL support, and when should B-tree indexes be used?",
+        "expected_sources": [
+          "index-types.md"
+        ],
+        "retrieved_sources": [
+          "index-types.md",
+          "index-only-scans.md",
+          "multicolumn-indexes.md",
+          "index-types.md",
+          "indexes-ordering.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "How do multicolumn indexes work in PostgreSQL, and why does column order matter?",
+        "expected_sources": [
+          "multicolumn-indexes.md"
+        ],
+        "retrieved_sources": [
+          "multicolumn-indexes.md",
+          "indexes-ordering.md",
+          "unique-indexes.md",
+          "indexes-ordering.md",
+          "multicolumn-indexes.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "What is a partial index in PostgreSQL, and when is it useful?",
+        "expected_sources": [
+          "partial-indexes.md"
+        ],
+        "retrieved_sources": [
+          "partial-indexes.md",
+          "partial-indexes.md",
+          "partial-indexes.md",
+          "partial-indexes.md",
+          "indexes-introduction.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.8,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "How do indexes on expressions work in PostgreSQL, and what are their trade-offs?",
+        "expected_sources": [
+          "indexes-expressions.md"
+        ],
+        "retrieved_sources": [
+          "indexes-expressions.md",
+          "indexes-expressions.md",
+          "combining-indexes.md",
+          "partial-indexes.md",
+          "partial-indexes.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "What is an index-only scan in PostgreSQL, and when can it avoid accessing the table?",
+        "expected_sources": [
+          "index-only-scans.md"
+        ],
+        "retrieved_sources": [
+          "index-only-scans.md",
+          "index-only-scans.md",
+          "index-only-scans.md",
+          "partial-indexes.md",
+          "indexes-introduction.md"
+        ],
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0
+      }
+    ],
+    "summary": {
+      "mean_recall_at_5": 1.0,
+      "mean_precision_at_5": 0.52,
+      "mrr": 1.0
+    }
+  }
+}

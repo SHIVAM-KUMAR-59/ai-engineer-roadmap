@@ -1,3 +1,4 @@
+
 import subprocess
 import sys
 from pathlib import Path
@@ -6,6 +7,8 @@ from src.docs_qa.embedder import Embedder
 from src.docs_qa.generator import Generator
 from src.docs_qa.loader import load_documents
 from src.docs_qa.retriever import Retriever
+from src.docs_qa.bm25_retriever import BM25Retriever
+from src.docs_qa.hybrid_retriever import HybridRetriever
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -17,6 +20,7 @@ def print_banner() -> None:
     print("          PostgreSQL Documentation QA")
     print("=" * 55)
     print("Ask questions about PostgreSQL using its official docs.")
+    print("Retrieval: Hybrid Search (Vector + BM25 + RRF)")
     print("Type 'exit' or 'quit' to stop.")
     print("-" * 55)
 
@@ -44,8 +48,9 @@ def download_documents() -> None:
     print(f"\n      Documents downloaded: {len(markdown_files)}")
 
 
-def build_retriever() -> Retriever:
-    """Load documents and build an in-memory vector index."""
+def build_retriever() -> HybridRetriever:
+    """Load documents and build vector, BM25, and hybrid retrievers."""
+
     print("[2/4] Loading and chunking documents...")
 
     chunks = load_documents(DATA_DIR)
@@ -65,9 +70,20 @@ def build_retriever() -> Retriever:
     embeddings = embedder.embed_chunks(chunks)
 
     print(f"      Embedding matrix : {embeddings.shape}")
-    print("      Embeddings ready.")
 
-    return Retriever(chunks, embeddings, embedder)
+    vector_retriever = Retriever(chunks, embeddings, embedder)
+    bm25_retriever = BM25Retriever(chunks)
+
+    hybrid_retriever = HybridRetriever(
+        vector_retriever,
+        bm25_retriever
+    )
+
+    print("      Vector retriever ready.")
+    print("      BM25 retriever ready.")
+    print("      Hybrid retriever ready.")
+
+    return hybrid_retriever
 
 
 def main() -> None:

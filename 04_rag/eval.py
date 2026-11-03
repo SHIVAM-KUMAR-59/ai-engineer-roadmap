@@ -5,6 +5,7 @@ from src.docs_qa.embedder import Embedder
 from src.docs_qa.loader import load_documents
 from src.docs_qa.retriever import Retriever
 from src.docs_qa.bm25_retriever import BM25Retriever
+from src.docs_qa.hybrid_retriever import HybridRetriever
 
 
 BASE_DIR = Path(__file__).parent
@@ -48,7 +49,11 @@ def load_retriever(chunk_size: int, overlap: int):
     retriever = Retriever(chunks, embeddings, embedder)
     print("      Retriever ready.", flush=True)
 
-    return retriever, bm25_retriever
+    print("[4/4] Building hybrid retriever...", flush=True)
+    hybrid_retriever = HybridRetriever(retriever, bm25_retriever)
+    print("     Hybrid Retriever ready.", flush=True)
+
+    return retriever, bm25_retriever, hybrid_retriever
 
 
 def evaluate_question(retriever, item: dict) -> dict:
@@ -98,13 +103,14 @@ def main():
 
     print(f"\n========== Chunking: {chunk_size}/{overlap} ==========")
 
-    vector_retriever, bm25_retriever = load_retriever(
+    vector_retriever, bm25_retriever, hybrid_retriever = load_retriever(
         chunk_size, overlap
     )
 
     retrievers = {
         "vector": vector_retriever,
         "bm25": bm25_retriever,
+        "hybrid": hybrid_retriever
     }
 
     all_results = {}
@@ -157,7 +163,8 @@ def main():
             "summary": summary,
         }
 
-    output_path = BASE_DIR / "evaluations" / "results.json"
+    # output_path = BASE_DIR / "evaluations" / "results.json" 
+    output_path = BASE_DIR / "evaluations" / "hybrid_results.json"
 
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(all_results, file, indent=2, ensure_ascii=False)
