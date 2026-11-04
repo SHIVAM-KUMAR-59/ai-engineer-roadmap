@@ -59,9 +59,21 @@ What LLMs can’t do on their own: no live knowledge, no memory between chats, n
 - **Build:** a small CLI tool that takes messy text and returns validated JSON, with retries on bad output.
 - **Done when:** you can get reliable structured output and explain how tool calling works under the hood.
 
-## Stage 4: RAG (~4 weeks)
+## [Stage 4: RAG (~4 weeks)](/04_rag/)
 
 - Embeddings and vector search, chunking, hybrid search (keyword plus vector), reranking, retrieval metrics (recall@k).
+- Topics covered:
+    - Why RAG exists: what goes wrong when you paste everything into the prompt
+    - Embedding models: turning text into vectors, and cosine similarity
+    - Vector search: nearest neighbors, and the idea behind approximate indexes (HNSW, intuition only)
+    - Chunking: fixed size, overlap, by sentence or heading, and the tradeoffs
+    - Keyword search (BM25) and why it still beats vectors on exact terms like names and error codes
+    - Hybrid search: combining keyword and vector results (reciprocal rank fusion)
+    - Reranking: rescoring the top candidates with a stronger model
+    - Prompting with retrieved context: citations, “answer only from the context,” handling “not found”
+    - Metadata filtering: restricting search by source, date or type
+    - Retrieval metrics: recall@k, precision@k, MRR
+    - Failure analysis: telling bad retrieval from bad generation
 - **Build:** a question-answering app over a real document set where you measure retrieval quality, not just eyeball answers.
 - **Done when:** you can say why a wrong answer happened (bad retrieval vs bad generation) and fix it with data.
 
