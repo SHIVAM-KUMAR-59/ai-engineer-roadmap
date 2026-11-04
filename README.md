@@ -59,7 +59,7 @@ What LLMs can’t do on their own: no live knowledge, no memory between chats, n
 - **Build:** a small CLI tool that takes messy text and returns validated JSON, with retries on bad output.
 - **Done when:** you can get reliable structured output and explain how tool calling works under the hood.
 
-## [Stage 4: RAG (~4 weeks)](/04_rag/)
+## [Stage 4: RAG (~4 weeks)](/04_rag/NOTES.md)
 
 - Embeddings and vector search, chunking, hybrid search (keyword plus vector), reranking, retrieval metrics (recall@k).
 - Topics covered:
