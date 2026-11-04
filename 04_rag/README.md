@@ -1,34 +1,131 @@
 # PostgreSQL Documentation QA
 
-A RAG application that answers questions about PostgreSQL documentation. This project explores how chunking, vector search, keyword search, hybrid retrieval, and reranking affect retrieval quality and answer accuracy.
+A retrieval-augmented generation (RAG) application for asking questions about PostgreSQL documentation. The project implements and evaluates a sequence of retrieval strategies, from a vector-search baseline to BM25, hybrid retrieval with Reciprocal Rank Fusion (RRF), and cross-encoder reranking.
+
+The focus is not only on building a working question-answering system, but also on measuring how retrieval design choices affect the relevance and ranking of retrieved documentation.
 
 ## Contents
 
-- [Project Setup](#project-setup)
-- [Current Stack](#current-stack)
-- [Version Roadmap](#version-roadmap)
-- [Experiment Observations](#experiment-observations)
-- [V2 — Chunking Experiments](#v2--chunking-experiments)
-- [V6 — Failure Categories](#v6--failure-categories)
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Setup](#setup)
+- [Running the Application](#running-the-application)
+- [Evaluation](#evaluation)
+- [Versioned Experiments](#versioned-experiments)
+  - [V1: Vector Retrieval Baseline](#v1-vector-retrieval-baseline)
+  - [V2: Chunking Experiments](#v2-chunking-experiments)
+  - [V3: BM25 Retrieval](#v3-bm25-retrieval)
+  - [V4: Hybrid Retrieval](#v4-hybrid-retrieval)
+  - [V5: Cross-Encoder Reranking](#v5-cross-encoder-reranking)
+- [Evaluation Results](#evaluation-results)
+- [Metrics and Limitations](#metrics-and-limitations)
 
-## Project Setup
+## Overview
 
-### Requirements
+The application uses PostgreSQL Markdown documentation as its knowledge source. Documents are split into overlapping chunks, embedded, and indexed for retrieval. A user query is matched against those chunks, and the most relevant context is passed to a Groq-hosted language model to generate an answer.
 
-- Python 3.10+
-- Groq API key
-- Internet access
+The project was developed incrementally. Each version introduces or evaluates one retrieval change while retaining a common evaluation dataset, making it possible to compare the approaches.
 
-### Installation
+## Architecture
+
+The final experimental retrieval pipeline (V5) is:
+
+1. Load the PostgreSQL Markdown documents.
+2. Split the documents into chunks.
+3. Generate dense embeddings for semantic retrieval.
+4. Retrieve candidates independently with vector search and BM25.
+5. Merge the ranked candidate lists with Reciprocal Rank Fusion.
+6. Score the query and candidate text pairs with a cross-encoder.
+7. Select the five highest-scoring chunks.
+8. Pass the retrieved context to the language model to generate an answer.
+
+The embedding and retrieval indexes are built in memory when the application starts. They are not persisted between runs.
+
+## Technology Stack
+
+| Component | Technology / Configuration |
+|---|---|
+| Language | Python |
+| Knowledge source | PostgreSQL Markdown documentation |
+| Chunking | Fixed-size chunks, 150 tokens with 30-token overlap |
+| Embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
+| Embedding dimension | 384 |
+| Embedding model input limit | 256 tokens |
+| Vector similarity | Cosine similarity using NumPy |
+| Keyword retrieval | BM25 using `rank-bm25` |
+| Hybrid fusion | Reciprocal Rank Fusion (RRF), constant `k = 60` |
+| Reranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` |
+| Answer generation | Groq API, `openai/gpt-oss-20b` |
+| Index lifecycle | Built in memory at startup |
+
+## Project Structure
+
+```text
+04_rag/
+├── data/                       # PostgreSQL Markdown source documents
+├── evaluations/
+│   ├── qa_dataset.json         # Evaluation questions and expected sources
+│   └── v5_results.json         # Latest experiment output
+├── src/
+│   └── docs_qa/
+│       ├── loader.py           # Reads source documents and creates chunks
+│       ├── chunker.py          # Fixed-size text chunking
+│       ├── embedder.py         # Dense embedding generation
+│       ├── retriever.py        # Vector similarity retrieval
+│       ├── bm25_retriever.py   # BM25 keyword retrieval
+│       ├── hybrid_retriever.py # RRF-based rank fusion
+│       ├── reranker.py         # Cross-encoder reranking
+│       ├── generator.py        # LLM answer generation
+│       └── index_store.py      # Earlier index persistence implementation
+├── main.py                     # Interactive question-answering application
+├── eval.py                     # Retrieval evaluation pipeline
+├── download_docs.py            # Downloads the source documentation
+├── requirements.txt            # Python dependencies
+└── .env                        # Local API credentials (not committed)
+```
+
+The structure above describes the files used by the project. If your local checkout has additional files or different evaluation-result filenames, retain those local files; the results directory is not required to run the application.
+
+## Setup
+
+### Prerequisites
+
+- Python 3.10 or newer
+- A Groq API key
+- Internet access for downloading dependencies, models, and documentation
+
+### 1. Clone the repository
 
 ```bash
-# Create and activate a virtual environment
+git clone <repository-url>
+cd <repository-directory>
+```
+
+Replace the placeholders with the repository URL and directory name.
+
+### 2. Create a virtual environment
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
-
-# Install dependencies
-pip install numpy sentence-transformers groq python-dotenv
 ```
+
+On Windows PowerShell, activate it with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Configure the API key
 
 Create a `.env` file in the project root:
 
@@ -36,149 +133,139 @@ Create a `.env` file in the project root:
 API_KEY=your_groq_api_key
 ```
 
-### Run the application
+Do not commit `.env` or publish your API key. The application uses this key for answer generation.
+
+### 5. Prepare the documentation
+
+The application downloads the PostgreSQL Markdown documentation when the `data/` directory does not contain source Markdown files. If you prefer to download the documents before starting the application, run:
+
+```bash
+python download_docs.py
+```
+
+If the documents are already present in `data/`, this step is not necessary.
+
+## Running the Application
+
+With the virtual environment active and `.env` configured:
 
 ```bash
 python main.py
 ```
 
-The application downloads the PostgreSQL documentation if no Markdown files exist in `data/`. It then chunks the documents, generates embeddings in memory, and starts the interactive QA loop.
+The application loads the documents, creates chunks and embeddings, initializes its retriever, and starts an interactive question-and-answer session. Enter a question about PostgreSQL documentation at the prompt. Type `exit` to stop the session.
 
-Run the evaluation script:
+The first run may take longer because the embedding model needs to be downloaded and initialized.
+
+## Evaluation
+
+The evaluation pipeline measures retrieval quality independently of the generated answer. It uses the questions in `evaluations/qa_dataset.json` and compares the retrieval approaches against their expected source documents.
+
+Run the evaluation script from the project root:
 
 ```bash
 python eval.py
 ```
 
-## Current Stack
+The V5 evaluation pipeline runs the vector, BM25, hybrid, and hybrid-plus-reranker comparisons and writes the latest output to:
 
-| Component | Configuration |
-|---|---|
-| Language | Python |
-| Documents | PostgreSQL Markdown documentation |
-| Chunking | Fixed-size, 150 tokens, 30-token overlap |
-| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
-| Embedding dimensions | 384 |
-| Embedding input limit | 256 tokens |
-| Vector search | NumPy cosine similarity |
-| Retrieval | Top-5 chunks |
-| Generation | Groq API — `openai/gpt-oss-20b` |
-| Index storage | In-memory; rebuilt on startup |
+```text
+evaluations/v5_results.json
+```
 
-## Version Roadmap
+The result file contains per-question results and aggregate metrics. Keep copies of previous result files if you want to preserve experiment history before rerunning the script.
 
-| Version | Approach | Status |
+### Running and comparing individual versions
+
+The current evaluation entry point is a comparison script, not a version-selecting command-line interface. A single run evaluates the supported retrieval variants and reports them separately. It does not currently provide commands such as `python eval.py --version v3`.
+
+Use the following guide to isolate or reproduce each experiment:
+
+| Version | Retrieval path to evaluate | Configuration |
 |---|---|---|
-| V1 | Fixed-size chunking, vector embeddings, cosine similarity, top-5 retrieval, answer generation | Complete |
-| V2 | Compare fixed chunk sizes, overlap, and embedding truncation | Complete |
-| V3 | Add BM25 and compare keyword-only against vector-only retrieval | Complete |
-| V4 | Combine BM25 and vector rankings using Reciprocal Rank Fusion (RRF) | Next |
-| V5 | Rerank top 20–30 hybrid candidates with a cross-encoder; retain top 5 | Planned |
-| V6 | Classify and analyze failures across the retrieval and generation pipeline | Planned |
+| V1 | Vector retriever only | Dense embeddings, cosine similarity, top 5 |
+| V2 | Vector retriever only | Repeat V1 with each chunk size and overlap configuration |
+| V3 | Vector and BM25 separately | Same chunks and evaluation questions for both retrievers |
+| V4 | Vector, BM25, and hybrid retriever | RRF combines the top 10 results from each retriever; return top 5 |
+| V5 | Vector, BM25, hybrid, and reranked hybrid | Rerank up to 20 unique hybrid candidates and return top 5 |
 
-## Experiment Observations
+For a controlled comparison, keep the evaluation dataset, source documents, and metric implementation unchanged. To rerun a single historical configuration, use the corresponding retriever in `eval.py` and pass the desired chunking parameters to the shared document loader. The V2 configurations are historical experiments; they are not all run automatically by the current V5 evaluation script.
 
-Use the same evaluation questions across versions wherever possible. Record retrieval metrics and manually inspect answer quality.
+### What to inspect in the output
 
-| Version | Recall@5 | Precision@5 | MRR | Answer Quality / Observations |
-|---|---:|---:|---:|---|
-| V1 | 1.000 | 0.280 | 1.000 | Initial vector retrieval baseline |
-| V2 (500/100) | 1.000 | 0.280 | 1.000 | 89.2% embedding truncation risk |
-| V2 (200/40) | 1.000 | 0.520 | 0.867 | 20.7% embedding truncation risk |
-| V2 (150/30) | 1.000 | 0.520 | 1.000 | 5.2% embedding truncation risk; selected baseline |
-| V3 | — | — | — | Pending BM25 experiment |
-| V4 | — | — | — | Pending hybrid retrieval |
-| V5 | — | — | — | Pending cross-encoder reranking |
-| V6 | — | — | — | Pending failure analysis |
+- **Per-question results:** identify which questions improved or regressed.
+- **Aggregate metrics:** compare Recall@5, Precision@5, and MRR across retrievers.
+- **Retrieved source names:** check whether the expected source appears and where it is ranked.
+- **Manual answer review:** inspect generated answers and citations separately. Retrieval metrics alone do not establish that an answer is correct or well-supported.
 
-### Metric Definitions
+## Versioned Experiments
 
-- **Recall@5:** Fraction of expected source documents represented in the top five retrieved chunks.
-- **Precision@5:** Fraction of the top five retrieved chunks belonging to an expected source document.
-- **MRR (Mean Reciprocal Rank):** Average reciprocal rank of the first relevant result across evaluation questions.
+### V1: Vector Retrieval Baseline
 
-**Evaluation note:** The initial dataset contains five questions, each associated with one expected source document. Precision is calculated at the source-document level, counting every retrieved chunk from the expected document as relevant. These metrics are preliminary and do not directly measure answer correctness. Passage-level relevance labels and a larger evaluation dataset are needed for more reliable measurements.
+V1 established the initial RAG pipeline:
 
-## V2 — Chunking Experiments
+1. Load and chunk the PostgreSQL documentation.
+2. Generate dense embeddings with `all-MiniLM-L6-v2`.
+3. Rank chunks using cosine similarity.
+4. Select the top five chunks.
+5. Provide the retrieved context to the language model for answer generation.
 
-Compared three fixed-size chunking configurations to evaluate their impact on retrieval quality and embedding truncation.
+This version provides the baseline against which later retrieval changes are compared.
 
-### Experimental Results
+### V2: Chunking Experiments
 
-| Chunk Size / Overlap | Total Chunks | Recall@5 | Precision@5 | MRR | Truncation Risk |
-|:---|---:|---:|---:|---:|---:|
+V2 examined how chunk size and overlap affect retrieval quality and the embedding model's input limit. Three configurations were evaluated using the same five-question dataset.
+
+| Chunk size / overlap | Chunks generated | Recall@5 | Precision@5 | MRR | Chunks exceeding 256 tokens |
+|---|---:|---:|---:|---:|---:|
 | 500 / 100 | 74 | 1.00 | 0.28 | 1.00 | 89.2% |
 | 200 / 40 | 174 | 1.00 | 0.52 | 0.87 | 20.7% |
 | 150 / 30 | 230 | 1.00 | 0.52 | 1.00 | 5.2% |
 
-### Observations
+**Findings**
 
-- **500/100:** Produced fewer chunks, but 89.2% exceeded the embedding model's 256-token input limit, resulting in substantial truncation.
-- **200/40:** Improved precision from 0.28 to 0.52 and reduced truncation risk to 20.7%.
-- **150/30:** Achieved the same precision as 200/40, perfect Recall@5 and MRR, and the lowest truncation risk at 5.2%.
-- Smaller chunks improved retrieval precision while reducing the amount of content lost through embedding-model truncation.
+- The 500/100 configuration generated fewer chunks, but most chunks exceeded the embedding model's 256-token input limit.
+- The 200/40 configuration improved Precision@5 and reduced the proportion of chunks at risk of truncation.
+- The 150/30 configuration retained the same Precision@5 as 200/40, achieved an MRR of 1.00, and had the lowest truncation risk.
 
-### Conclusion
+**Decision:** 150 tokens with 30 tokens of overlap became the baseline for subsequent experiments.
 
-Selected **150 tokens with 30 tokens of overlap** as the current chunking baseline.
+**How to test V2:** run the vector-retrieval evaluation with each chunk-size/overlap pair. Change the parameters supplied to the shared document loader, rebuild the chunks and embeddings for each run, and record the chunk count, retrieval metrics, and truncation measurement. Do not reuse embeddings generated from a different chunk configuration.
 
-This configuration provided the best balance between retrieval quality and embedding input constraints among the three tested configurations.
+### V3: BM25 Retrieval
 
-**Evaluation note:** The dataset contained five questions, each associated with one expected source document. Precision was calculated at the source-document level, counting each retrieved chunk from the expected document as relevant. These results are preliminary and require validation with a larger evaluation dataset.
+V3 introduced lexical retrieval using BM25 from the `rank-bm25` package.
 
-## V3 — BM25 Keyword Retrieval
+The implementation tokenizes each chunk into lowercase word tokens, builds a BM25 index over the chunk collection, and ranks chunks based on query-term relevance. It uses the same 150/30 chunking baseline as vector retrieval.
 
-Implemented BM25 (Best Matching 25) keyword-based retrieval using the `rank-bm25` library and compared it against the existing vector retrieval baseline.
-
-### Implementation
-
-- Added a separate `BM25Retriever` implementation.
-- Used regular-expression-based tokenization to convert text into lowercase word tokens.
-- Built a BM25 index over the existing document chunks.
-- Used the same 150-token chunk size and 30-token overlap as vector retrieval.
-- Evaluated both retrievers using the same five questions and source-document-level metrics.
-
-### Experimental Results
-
-| Metric | Vector Retrieval | BM25 Retrieval |
+| Metric | Vector retrieval | BM25 retrieval |
 |---|---:|---:|
-| Recall@5 | 1.000 | 0.800 |
-| Precision@5 | 0.520 | 0.360 |
-| MRR | 1.000 | 0.507 |
+| Recall@5 | 1.00 | 0.80 |
+| Precision@5 | 0.52 | 0.36 |
+| MRR | 1.00 | 0.507 |
 
-### Observations
+**Findings**
 
-- **Vector retrieval performed better overall**, achieving perfect Recall@5 and MRR across the five evaluation questions.
-- **BM25 failed to retrieve the expected source for the multicolumn-index question** within the top five results.
-- **BM25 performed well on partial-index queries**, achieving Precision@5 of 0.60.
-- BM25 sometimes retrieved multiple chunks from the same source document, reducing source diversity in the top-five results.
-- The experiment demonstrates that keyword matching and semantic similarity have different retrieval strengths.
+- Vector retrieval performed better on the current evaluation set.
+- BM25 did not retrieve the expected source document for the multicolumn-index question within the top five.
+- BM25 performed well on the partial-index question, with a per-question Precision@5 of 0.60.
+- BM25 sometimes returned several chunks from the same source document, reducing source diversity.
 
-### Conclusion
+**Conclusion:** BM25 did not outperform vector retrieval on this dataset. It remains useful as a complementary retrieval method because lexical matching can capture exact technical terms.
 
-Vector retrieval outperformed standalone BM25 on the current evaluation dataset.
+**How to test V3:** initialize the vector and BM25 retrievers over the same chunk collection. Run both against the same evaluation questions, with the same `top_k` value, and compare their per-question and aggregate metrics. This isolates the effect of changing the retrieval method without changing chunking.
 
-However, BM25 remains valuable because exact keyword matching can complement semantic retrieval, particularly for technical terminology.
+### V4: Hybrid Retrieval
 
-These results motivate the next experiment: **V4 — Hybrid Retrieval**, combining BM25 and vector search using Reciprocal Rank Fusion (RRF).
+V4 combined vector and BM25 rankings using Reciprocal Rank Fusion. RRF combines ranked lists without requiring their raw scores to be calibrated to the same scale.
 
-### Evaluation Note
+For a document \(d\), the fusion score is:
 
-Results are based on five questions and source-document-level relevance labels. They are preliminary and should not be treated as evidence of general retrieval superiority.
+\[
+\operatorname{RRF}(d) = \sum_{r \in R} \frac{1}{k + \operatorname{rank}_r(d)}
+\]
 
-### V4 — Hybrid Retrieval with Reciprocal Rank Fusion
-
-Implemented hybrid retrieval by combining semantic vector search and BM25 keyword search using Reciprocal Rank Fusion (RRF).
-
-**Configuration**
-- Chunk size: 150 tokens
-- Overlap: 30 tokens
-- Vector retrieval: Top 10
-- BM25 retrieval: Top 10
-- RRF constant: 60
-- Final results: Top 5
-
-**Results**
+The experiment used `k = 60`, retrieved up to ten candidates from each retriever, merged the rankings, and returned the top five unique chunks.
 
 | Metric | Vector | BM25 | Hybrid |
 |---|---:|---:|---:|
@@ -186,25 +273,72 @@ Implemented hybrid retrieval by combining semantic vector search and BM25 keywor
 | Precision@5 | 0.52 | 0.36 | 0.52 |
 | MRR | 1.00 | 0.507 | 1.00 |
 
-**Observations**
-- Hybrid retrieval retained the vector retriever's overall performance.
-- RRF improved retrieval for certain queries, particularly expression indexes.
-- BM25 alone performed worse than semantic retrieval on this evaluation dataset.
-- Hybrid retrieval did not produce an overall metric improvement over vector search.
+**Findings**
 
-**Conclusion**
+- Hybrid retrieval retained the vector retriever's aggregate metrics.
+- It combined semantic and lexical rankings and improved the result for some individual queries.
+- It did not improve the aggregate metrics over vector-only retrieval in this experiment.
 
-RRF successfully combines semantic and lexical rankings. However, the current evaluation does not demonstrate an overall improvement over vector-only retrieval. A larger, passage-level evaluation dataset is needed for stronger conclusions.
+**Conclusion:** RRF provides a straightforward way to combine complementary ranking signals, but this evaluation does not show an aggregate improvement over vector retrieval.
 
-## V6 — Failure Categories
+**How to test V4:** use the same vector and BM25 retrievers as V3, retrieve the configured candidate lists from both, and fuse their rankings with RRF. Compare the hybrid top five against the vector-only and BM25-only top five using the same evaluation dataset.
 
-The following categories will be used to classify retrieval and generation failures:
+### V5: Cross-Encoder Reranking
 
-1. **Not retrieved:** The relevant passage was not found in the retrieved results.
-2. **Ranked low:** The relevant passage was retrieved but did not reach the final top five.
-3. **Model ignored evidence:** Relevant context was supplied, but the generated answer was incorrect or unsupported.
-4. **Unanswerable:** The available documentation did not provide enough evidence to answer the question.
+V5 added a cross-encoder after hybrid retrieval. The selected model is `cross-encoder/ms-marco-MiniLM-L-6-v2`.
+
+Unlike a bi-encoder, which embeds queries and documents separately, a cross-encoder scores a query and candidate text together. This makes it suitable for reranking a smaller candidate set after the initial retrieval stage.
+
+**Pipeline**
+
+1. Retrieve candidates using vector search and BM25.
+2. Merge the rankings with RRF.
+3. Select up to 20 unique hybrid candidates.
+4. Score each query-candidate pair with the cross-encoder.
+5. Return the five highest-scoring chunks.
+
+| Metric | Vector | BM25 | Hybrid | Hybrid + reranker |
+|---|---:|---:|---:|---:|
+| Recall@5 | 1.00 | 0.80 | 1.00 | 1.00 |
+| Precision@5 | 0.52 | 0.36 | 0.52 | 0.56 |
+| MRR | 1.00 | 0.507 | 1.00 | 0.70 |
+
+**Findings**
+
+- Hybrid plus reranking achieved the highest aggregate Precision@5 in the experiment.
+- Recall@5 remained at 1.00.
+- MRR decreased from 1.00 to 0.70 compared with vector-only and hybrid retrieval.
+- Reranking improved the index-only-scan question but reduced performance for the expression-index question.
+
+**Conclusion:** reranking increased aggregate precision slightly, but did not improve every metric or every question. Its impact should therefore be assessed across multiple metrics and at the per-question level.
+
+**How to test V5:** retrieve the hybrid candidate set, pass the query and candidate text pairs to the cross-encoder in a batch, sort candidates by the returned scores, and evaluate the top five. Compare this output with the unreranked hybrid top five. Keep the candidate-generation settings fixed so the comparison measures the effect of reranking.
+
+## Evaluation Results
+
+The latest experiment results are summarized below.
+
+| Retriever | Recall@5 | Precision@5 | MRR |
+|---|---:|---:|---:|
+| Vector | 1.00 | 0.52 | 1.00 |
+| BM25 | 0.80 | 0.36 | 0.507 |
+| Hybrid (RRF) | 1.00 | 0.52 | 1.00 |
+| Hybrid + cross-encoder | 1.00 | 0.56 | 0.70 |
+
+On the current evaluation set, V5 achieved the highest Precision@5, while vector and hybrid retrieval achieved the highest MRR. No single approach was best on every metric.
+
+## Metrics and Limitations
+
+The evaluation dataset currently contains five questions, each associated with one expected source document. Relevance is therefore measured at the source-document level, not at the individual passage level.
+
+- **Recall@5:** the fraction of expected source documents represented in the top five retrieved chunks.
+- **Precision@5:** the fraction of the top five retrieved chunks that come from an expected source document.
+- **MRR (Mean Reciprocal Rank):** the average reciprocal rank of the first retrieved chunk from an expected source document.
+
+These metrics measure retrieval against the current source labels. They do not directly measure answer correctness, faithfulness, completeness, or citation quality. A retrieved chunk is counted as relevant when its source document matches the expected source, even if that particular chunk does not contain the ideal passage.
+
+The results are preliminary because the dataset is small and uses document-level labels. A larger question set, passage-level relevance judgments, and a separate evaluation of generated answers would provide a stronger assessment.
 
 ---
 
-The goal is to measure each improvement against the V1 baseline and identify which retrieval strategy works best for different question types.
+The project concludes at V5. The experiments show the trade-offs between semantic retrieval, lexical retrieval, rank fusion, and reranking, while keeping the limitations of the evaluation explicit.
