@@ -20,7 +20,7 @@
     "id": "S03",
     "category": "simple",
     "question": "What are the 10 longest tracks?",
-    "gold_sql": "SELECT Name, Milliseconds FROM Track ORDER BY Milliseconds DESC LIMIT 10;",
+    "gold_sql": "SELECT Name, Milliseconds FROM Track ORDER BY Milliseconds DESC, Name ASC LIMIT 10;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
@@ -60,7 +60,7 @@
     "id": "S08",
     "category": "simple",
     "question": "Which 10 tracks have the highest unit price?",
-    "gold_sql": "SELECT Name, UnitPrice FROM Track ORDER BY UnitPrice DESC, Name LIMIT 10;",
+    "gold_sql": "SELECT TrackId, Name, UnitPrice FROM Track ORDER BY UnitPrice DESC, Name LIMIT 10;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
