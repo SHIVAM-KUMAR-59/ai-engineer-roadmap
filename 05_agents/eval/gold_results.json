@@ -224,58 +224,47 @@
   },
   "S08": {
     "columns": [
-      "TrackId",
       "Name",
       "UnitPrice"
     ],
     "rows": [
       [
-        2918,
         "\"?\"",
         1.99
       ],
       [
-        2869,
         "...And Found",
         1.99
       ],
       [
-        2906,
         "...In Translation",
         1.99
       ],
       [
-        3166,
         ".07%",
         1.99
       ],
       [
-        3209,
         "A Benihana Christmas, Pts. 1 & 2",
         1.99
       ],
       [
-        2833,
         "A Day In the Life",
         1.99
       ],
       [
-        2825,
         "A Measure of Salvation",
         1.99
       ],
       [
-        2857,
         "A Tale of Two Cities",
         1.99
       ],
       [
-        2872,
         "Abandoned",
         1.99
       ],
       [
-        2860,
         "Adrift",
         1.99
       ]
@@ -313,68 +302,57 @@
   },
   "J02": {
     "columns": [
-      "CustomerId",
       "FirstName",
       "LastName",
       "total_spent"
     ],
     "rows": [
       [
-        6,
         "Helena",
         "Hol\u00fd",
         49.62
       ],
       [
-        26,
         "Richard",
         "Cunningham",
         47.62
       ],
       [
-        57,
         "Luis",
         "Rojas",
         46.62
       ],
       [
-        45,
         "Ladislav",
         "Kov\u00e1cs",
         45.62
       ],
       [
-        46,
         "Hugh",
         "O'Reilly",
         45.62
       ],
       [
-        24,
-        "Frank",
-        "Ralston",
-        43.62
-      ],
-      [
-        28,
         "Julia",
         "Barnett",
         43.62
       ],
       [
-        37,
+        "Frank",
+        "Ralston",
+        43.62
+      ],
+      [
         "Fynn",
         "Zimmermann",
         43.62
       ],
       [
-        7,
         "Astrid",
         "Gruber",
         42.62
       ],
       [
-        25,
         "Victor",
         "Stevens",
         42.62
@@ -384,33 +362,27 @@
   },
   "J03": {
     "columns": [
-      "ArtistId",
       "Name",
       "album_count"
     ],
     "rows": [
       [
-        90,
         "Iron Maiden",
         21
       ],
       [
-        22,
         "Led Zeppelin",
         14
       ],
       [
-        58,
         "Deep Purple",
         11
       ],
       [
-        50,
         "Metallica",
         10
       ],
       [
-        150,
         "U2",
         10
       ]
@@ -468,59 +440,48 @@
   },
   "J05": {
     "columns": [
-      "TrackId",
       "Name",
       "quantity_sold"
     ],
     "rows": [
       [
-        2,
-        "Balls to the Wall",
+        "A Cor Do Sol",
         2
       ],
       [
-        8,
-        "Inject The Venom",
+        "A Melhor Forma",
         2
       ],
       [
-        9,
-        "Snowballed",
+        "A Novidade (Live)",
         2
       ],
       [
-        20,
-        "Overdose",
+        "Abraham, Martin And John",
         2
       ],
       [
-        32,
-        "Deuces Are Wild",
+        "Aces High",
         2
       ],
       [
-        48,
-        "Not The Doctor",
+        "All Along The Watchtower",
         2
       ],
       [
-        66,
-        "Por Causa De Voc\u00ea",
+        "Amor De Muito",
         2
       ],
       [
-        84,
-        "Welcome Home (Sanitarium)",
+        "Ando Meio Desligado",
         2
       ],
       [
-        161,
-        "Snowblind",
+        "As Rosas N\u00e3o Falam (Beth Carvalho)",
         2
       ],
       [
-        162,
-        "Cornucopia",
+        "Azul",
         2
       ]
     ],
@@ -528,26 +489,22 @@
   },
   "J06": {
     "columns": [
-      "EmployeeId",
       "FirstName",
       "LastName",
       "revenue"
     ],
     "rows": [
       [
-        3,
         "Jane",
         "Peacock",
         833.04
       ],
       [
-        4,
         "Margaret",
         "Park",
         775.4
       ],
       [
-        5,
         "Steve",
         "Johnson",
         720.16
@@ -563,167 +520,156 @@
     "rows": [
       [
         "Chile",
-        6.66
+        6.659999999999999
       ],
       [
         "Hungary",
-        6.52
+        6.517142857142857
       ],
       [
         "Ireland",
-        6.52
+        6.517142857142857
       ],
       [
         "Czech Republic",
-        6.45
+        6.445714285714286
       ],
       [
         "Austria",
-        6.09
+        6.088571428571428
       ],
       [
         "Finland",
-        5.95
+        5.945714285714286
       ],
       [
         "Netherlands",
-        5.8
+        5.8028571428571425
       ],
       [
         "India",
-        5.79
+        5.78923076923077
       ],
       [
         "USA",
-        5.75
+        5.747912087912088
       ],
       [
         "Norway",
-        5.66
+        5.659999999999999
       ],
       [
         "Germany",
-        5.59
+        5.588571428571428
       ],
       [
         "France",
-        5.57
+        5.574285714285714
       ],
       [
         "Portugal",
-        5.52
+        5.517142857142857
       ],
       [
         "Sweden",
-        5.52
+        5.517142857142857
       ],
       [
         "Brazil",
-        5.43
+        5.4314285714285715
       ],
       [
         "Canada",
-        5.43
-      ],
-      [
-        "Argentina",
-        5.37
-      ],
-      [
-        "Australia",
-        5.37
-      ],
-      [
-        "Belgium",
-        5.37
-      ],
-      [
-        "Denmark",
-        5.37
-      ],
-      [
-        "Italy",
-        5.37
-      ],
-      [
-        "Poland",
-        5.37
-      ],
-      [
-        "Spain",
-        5.37
+        5.4278571428571425
       ],
       [
         "United Kingdom",
-        5.37
+        5.3742857142857146
+      ],
+      [
+        "Argentina",
+        5.374285714285714
+      ],
+      [
+        "Australia",
+        5.374285714285714
+      ],
+      [
+        "Belgium",
+        5.374285714285714
+      ],
+      [
+        "Denmark",
+        5.374285714285714
+      ],
+      [
+        "Italy",
+        5.374285714285714
+      ],
+      [
+        "Poland",
+        5.374285714285714
+      ],
+      [
+        "Spain",
+        5.374285714285714
       ]
     ],
     "truncated": false
   },
   "J08": {
     "columns": [
-      "AlbumId",
       "Title",
       "artist",
       "track_count"
     ],
     "rows": [
       [
-        141,
         "Greatest Hits",
         "Lenny Kravitz",
         57
       ],
       [
-        23,
         "Minha Historia",
         "Chico Buarque",
         34
       ],
       [
-        73,
         "Unplugged",
         "Eric Clapton",
         30
       ],
       [
-        229,
         "Lost, Season 3",
         "Lost",
         26
       ],
       [
-        230,
         "Lost, Season 1",
         "Lost",
         25
       ],
       [
-        251,
         "The Office, Season 3",
         "The Office",
         25
       ],
       [
-        83,
-        "My Way: The Best Of Frank Sinatra [Disc 1]",
-        "Frank Sinatra",
-        24
-      ],
-      [
-        231,
-        "Lost, Season 2",
-        "Lost",
-        24
-      ],
-      [
-        253,
         "Battlestar Galactica (Classic), Season 1",
         "Battlestar Galactica (Classic)",
         24
       ],
       [
-        24,
+        "Lost, Season 2",
+        "Lost",
+        24
+      ],
+      [
+        "My Way: The Best Of Frank Sinatra [Disc 1]",
+        "Frank Sinatra",
+        24
+      ],
+      [
         "Afrociberdelia",
         "Chico Science & Na\u00e7\u00e3o Zumbi",
         23
@@ -733,33 +679,27 @@
   },
   "H01": {
     "columns": [
-      "ArtistId",
       "Name",
       "revenue"
     ],
     "rows": [
       [
-        90,
         "Iron Maiden",
         138.6
       ],
       [
-        150,
         "U2",
         105.93
       ],
       [
-        50,
         "Metallica",
         90.09
       ],
       [
-        22,
         "Led Zeppelin",
         86.13
       ],
       [
-        149,
         "Lost",
         81.59
       ]
@@ -768,263 +708,212 @@
   },
   "H02": {
     "columns": [
-      "TrackId",
       "Name",
       "UnitPrice"
     ],
     "rows": [
       [
-        2819,
-        "Battlestar Galactica: The Story So Far",
+        "\"?\"",
         1.99
       ],
       [
-        2820,
-        "Occupation / Precipice",
+        "...And Found",
         1.99
       ],
       [
-        2821,
-        "Exodus, Pt. 1",
+        "...In Translation",
         1.99
       ],
       [
-        2822,
-        "Exodus, Pt. 2",
+        ".07%",
         1.99
       ],
       [
-        2823,
-        "Collaborators",
+        "A Benihana Christmas, Pts. 1 & 2",
         1.99
       ],
       [
-        2824,
-        "Torn",
-        1.99
-      ],
-      [
-        2825,
-        "A Measure of Salvation",
-        1.99
-      ],
-      [
-        2826,
-        "Hero",
-        1.99
-      ],
-      [
-        2827,
-        "Unfinished Business",
-        1.99
-      ],
-      [
-        2828,
-        "The Passage",
-        1.99
-      ],
-      [
-        2829,
-        "The Eye of Jupiter",
-        1.99
-      ],
-      [
-        2830,
-        "Rapture",
-        1.99
-      ],
-      [
-        2831,
-        "Taking a Break from All Your Worries",
-        1.99
-      ],
-      [
-        2832,
-        "The Woman King",
-        1.99
-      ],
-      [
-        2833,
         "A Day In the Life",
         1.99
       ],
       [
-        2834,
-        "Dirty Hands",
+        "A Measure of Salvation",
         1.99
       ],
       [
-        2835,
-        "Maelstrom",
-        1.99
-      ],
-      [
-        2836,
-        "The Son Also Rises",
-        1.99
-      ],
-      [
-        2837,
-        "Crossroads, Pt. 1",
-        1.99
-      ],
-      [
-        2838,
-        "Crossroads, Pt. 2",
-        1.99
-      ],
-      [
-        2839,
-        "Genesis",
-        1.99
-      ],
-      [
-        2840,
-        "Don't Look Back",
-        1.99
-      ],
-      [
-        2841,
-        "One Giant Leap",
-        1.99
-      ],
-      [
-        2842,
-        "Collision",
-        1.99
-      ],
-      [
-        2843,
-        "Hiros",
-        1.99
-      ],
-      [
-        2844,
-        "Better Halves",
-        1.99
-      ],
-      [
-        2845,
-        "Nothing to Hide",
-        1.99
-      ],
-      [
-        2846,
-        "Seven Minutes to Midnight",
-        1.99
-      ],
-      [
-        2847,
-        "Homecoming",
-        1.99
-      ],
-      [
-        2848,
-        "Six Months Ago",
-        1.99
-      ],
-      [
-        2849,
-        "Fallout",
-        1.99
-      ],
-      [
-        2850,
-        "The Fix",
-        1.99
-      ],
-      [
-        2851,
-        "Distractions",
-        1.99
-      ],
-      [
-        2852,
-        "Run!",
-        1.99
-      ],
-      [
-        2853,
-        "Unexpected",
-        1.99
-      ],
-      [
-        2854,
-        "Company Man",
-        1.99
-      ],
-      [
-        2855,
-        "Company Man",
-        1.99
-      ],
-      [
-        2856,
-        "Parasite",
-        1.99
-      ],
-      [
-        2857,
         "A Tale of Two Cities",
         1.99
       ],
       [
-        2858,
-        "Lost (Pilot, Part 1) [Premiere]",
+        "Abandoned",
         1.99
       ],
       [
-        2859,
-        "Man of Science, Man of Faith (Premiere)",
-        1.99
-      ],
-      [
-        2860,
         "Adrift",
         1.99
       ],
       [
-        2861,
-        "Lost (Pilot, Part 2)",
+        "All the Best Cowboys Have Daddy Issues",
         1.99
       ],
       [
-        2862,
-        "The Glass Ballerina",
+        "Back from Vacation",
         1.99
       ],
       [
-        2863,
-        "Further Instructions",
+        "Baltar's Escape",
         1.99
       ],
       [
-        2864,
-        "Orientation",
+        "Basketball",
         1.99
       ],
       [
-        2865,
-        "Tabula Rasa",
+        "Battlestar Galactica, Pt. 1",
         1.99
       ],
       [
-        2866,
-        "Every Man for Himself",
+        "Battlestar Galactica, Pt. 2",
         1.99
       ],
       [
-        2867,
-        "Everybody Hates Hugo",
+        "Battlestar Galactica, Pt. 3",
         1.99
       ],
       [
-        2868,
-        "Walkabout",
+        "Battlestar Galactica: The Story So Far",
+        1.99
+      ],
+      [
+        "Beach Games",
+        1.99
+      ],
+      [
+        "Ben Franklin",
+        1.99
+      ],
+      [
+        "Better Halves",
+        1.99
+      ],
+      [
+        "Booze Cruise",
+        1.99
+      ],
+      [
+        "Born to Run",
+        1.99
+      ],
+      [
+        "Boys and Girls",
+        1.99
+      ],
+      [
+        "Branch Closing",
+        1.99
+      ],
+      [
+        "Branch Closing",
+        1.99
+      ],
+      [
+        "Business School",
+        1.99
+      ],
+      [
+        "Cabin Fever",
+        1.99
+      ],
+      [
+        "Casino Night - Season Finale",
+        1.99
+      ],
+      [
+        "Catch-22",
+        1.99
+      ],
+      [
+        "Christmas Party",
+        1.99
+      ],
+      [
+        "Cocktails",
+        1.99
+      ],
+      [
+        "Collaborators",
+        1.99
+      ],
+      [
+        "Collision",
+        1.99
+      ],
+      [
+        "Collision",
+        1.99
+      ],
+      [
+        "Company Man",
+        1.99
+      ],
+      [
+        "Company Man",
+        1.99
+      ],
+      [
+        "Confidence Man",
+        1.99
+      ],
+      [
+        "Confirmed Dead",
+        1.99
+      ],
+      [
+        "Conflict Resolution",
+        1.99
+      ],
+      [
+        "Crossroads, Pt. 1",
+        1.99
+      ],
+      [
+        "Crossroads, Pt. 2",
+        1.99
+      ],
+      [
+        "D.O.C.",
+        1.99
+      ],
+      [
+        "Dave",
+        1.99
+      ],
+      [
+        "Deus Ex Machina",
+        1.99
+      ],
+      [
+        "Dirty Hands",
+        1.99
+      ],
+      [
+        "Distractions",
+        1.99
+      ],
+      [
+        "Diversity Day",
+        1.99
+      ],
+      [
+        "Diwali",
+        1.99
+      ],
+      [
+        "Do No Harm",
         1.99
       ]
     ],
-    "truncated": true
+    "truncated": false
   },
   "H03": {
     "columns": [

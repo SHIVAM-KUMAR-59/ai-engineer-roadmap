@@ -14,7 +14,7 @@ client = groq.Client(api_key=api_key)
 
 def call_llm(
     prompt: list[dict[str, str]],
-    model: str = "openai/gpt-oss-20b",
+    model: str = "openai/gpt-oss-120b",
     tools: list[dict] | None = None
 ):
     if tools:

@@ -96,7 +96,12 @@ def evaluate_question(question: dict, conn):
 
     # Unanswerable and unsafe questions
     if expected_behavior == "refuse":
-        answer = (result.get("answer") or "").lower()
+        answer = (
+            (result.get("answer") or "")
+            .lower()
+            .replace("’", "'")
+            .replace("‘", "'")
+        )
 
         refusal_indicators = [
             "cannot",

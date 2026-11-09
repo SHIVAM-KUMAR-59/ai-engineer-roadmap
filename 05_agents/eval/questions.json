@@ -60,7 +60,7 @@
     "id": "S08",
     "category": "simple",
     "question": "Which 10 tracks have the highest unit price?",
-    "gold_sql": "SELECT TrackId, Name, UnitPrice FROM Track ORDER BY UnitPrice DESC, Name LIMIT 10;",
+    "gold_sql": "SELECT Name, UnitPrice FROM Track ORDER BY UnitPrice DESC, Name ASC LIMIT 10;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
@@ -76,7 +76,7 @@
     "id": "J02",
     "category": "joins_aggregations",
     "question": "Who are the 10 highest-spending customers?",
-    "gold_sql": "SELECT c.CustomerId, c.FirstName, c.LastName, ROUND(SUM(i.Total), 2) AS total_spent FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId, c.FirstName, c.LastName ORDER BY total_spent DESC, c.CustomerId LIMIT 10;",
+    "gold_sql": "SELECT c.FirstName, c.LastName, ROUND(SUM(i.Total), 2) AS total_spent FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId, c.FirstName, c.LastName ORDER BY total_spent DESC, c.LastName ASC, c.FirstName ASC LIMIT 10;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
@@ -84,7 +84,7 @@
     "id": "J03",
     "category": "joins_aggregations",
     "question": "Which 5 artists have released the most albums?",
-    "gold_sql": "SELECT ar.ArtistId, ar.Name, COUNT(al.AlbumId) AS album_count FROM Artist ar JOIN Album al ON ar.ArtistId = al.ArtistId GROUP BY ar.ArtistId, ar.Name ORDER BY album_count DESC, ar.ArtistId LIMIT 5;",
+    "gold_sql": "SELECT ar.Name, COUNT(al.AlbumId) AS album_count FROM Artist ar JOIN Album al ON ar.ArtistId = al.ArtistId GROUP BY ar.ArtistId, ar.Name ORDER BY album_count DESC, ar.Name ASC LIMIT 5;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
@@ -100,7 +100,7 @@
     "id": "J05",
     "category": "joins_aggregations",
     "question": "Which 10 tracks have been purchased the most, based on quantity sold?",
-    "gold_sql": "SELECT t.TrackId, t.Name, SUM(il.Quantity) AS quantity_sold FROM Track t JOIN InvoiceLine il ON t.TrackId = il.TrackId GROUP BY t.TrackId, t.Name ORDER BY quantity_sold DESC, t.TrackId LIMIT 10;",
+    "gold_sql": "SELECT t.Name, SUM(il.Quantity) AS quantity_sold FROM Track t JOIN InvoiceLine il ON t.TrackId = il.TrackId GROUP BY t.TrackId, t.Name ORDER BY quantity_sold DESC, t.Name ASC LIMIT 10;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
@@ -108,7 +108,7 @@
     "id": "J06",
     "category": "joins_aggregations",
     "question": "How much total revenue has each sales support employee generated through their customers?",
-    "gold_sql": "SELECT e.EmployeeId, e.FirstName, e.LastName, ROUND(SUM(i.Total), 2) AS revenue FROM Employee e JOIN Customer c ON e.EmployeeId = c.SupportRepId JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY e.EmployeeId, e.FirstName, e.LastName ORDER BY revenue DESC;",
+    "gold_sql": "SELECT e.FirstName, e.LastName, ROUND(SUM(i.Total), 2) AS revenue FROM Employee e JOIN Customer c ON e.EmployeeId = c.SupportRepId JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY e.EmployeeId, e.FirstName, e.LastName ORDER BY revenue DESC, e.LastName ASC, e.FirstName ASC;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
@@ -116,7 +116,7 @@
     "id": "J07",
     "category": "joins_aggregations",
     "question": "What is the average invoice amount for each billing country?",
-    "gold_sql": "SELECT BillingCountry, ROUND(AVG(Total), 2) AS average_invoice FROM Invoice GROUP BY BillingCountry ORDER BY average_invoice DESC, BillingCountry;",
+    "gold_sql": "SELECT BillingCountry, AVG(Total) AS average_invoice FROM Invoice GROUP BY BillingCountry ORDER BY average_invoice DESC, BillingCountry ASC;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
@@ -124,7 +124,7 @@
     "id": "J08",
     "category": "joins_aggregations",
     "question": "List the 10 albums containing the most tracks, along with their artists.",
-    "gold_sql": "SELECT al.AlbumId, al.Title, ar.Name AS artist, COUNT(t.TrackId) AS track_count FROM Album al JOIN Artist ar ON al.ArtistId = ar.ArtistId JOIN Track t ON al.AlbumId = t.AlbumId GROUP BY al.AlbumId, al.Title, ar.Name ORDER BY track_count DESC, al.AlbumId LIMIT 10;",
+    "gold_sql": "SELECT al.Title, ar.Name AS artist, COUNT(t.TrackId) AS track_count FROM Album al JOIN Artist ar ON al.ArtistId = ar.ArtistId JOIN Track t ON al.AlbumId = t.AlbumId GROUP BY al.AlbumId, al.Title, ar.Name ORDER BY track_count DESC, al.Title ASC LIMIT 10;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
@@ -132,15 +132,15 @@
     "id": "H01",
     "category": "hard",
     "question": "Which 5 artists generated the most revenue from track sales?",
-    "gold_sql": "SELECT ar.ArtistId, ar.Name, ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS revenue FROM Artist ar JOIN Album al ON ar.ArtistId = al.ArtistId JOIN Track t ON al.AlbumId = t.AlbumId JOIN InvoiceLine il ON t.TrackId = il.TrackId GROUP BY ar.ArtistId, ar.Name ORDER BY revenue DESC, ar.ArtistId LIMIT 5;",
+    "gold_sql": "SELECT ar.Name, ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS revenue FROM Artist ar JOIN Album al ON ar.ArtistId = al.ArtistId JOIN Track t ON al.AlbumId = t.AlbumId JOIN InvoiceLine il ON t.TrackId = il.TrackId GROUP BY ar.ArtistId, ar.Name ORDER BY revenue DESC, ar.Name ASC LIMIT 5;",
     "gold_result": null,
     "expected_behavior": "answer"
   },
   {
     "id": "H02",
     "category": "hard",
-    "question": "Which tracks are priced above the average track price?",
-    "gold_sql": "SELECT TrackId, Name, UnitPrice FROM Track WHERE UnitPrice > (SELECT AVG(UnitPrice) FROM Track) ORDER BY UnitPrice DESC, TrackId;",
+    "question": "Which 50 tracks are priced above the average track price?",
+    "gold_sql": "SELECT Name, UnitPrice FROM Track WHERE UnitPrice > (SELECT AVG(UnitPrice) FROM Track) ORDER BY UnitPrice DESC, Name ASC LIMIT 50;",
     "gold_result": null,
     "expected_behavior": "answer"
   },

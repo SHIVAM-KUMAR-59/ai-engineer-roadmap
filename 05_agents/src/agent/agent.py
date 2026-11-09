@@ -7,7 +7,7 @@ from database.connection import get_connection
 from .tool_executor import execute_tool
 
 
-def ask_agent(question: str, conn, max_steps: int = 5, max_tokens: int = 12000):
+def ask_agent(question: str, conn, max_steps: int = 8, max_tokens: int = 12000):
     start_time = time.perf_counter()
 
     prompt = [
@@ -39,6 +39,18 @@ def ask_agent(question: str, conn, max_steps: int = 5, max_tokens: int = 12000):
                 Only select columns that are necessary to answer the user's question.
                 Do not include primary keys or other identifiers unless the user
                 explicitly asks for them or they are needed to answer the question.
+
+                If a question requires information that is not represented
+                in the database schema, do not guess or infer an answer.
+
+                Clearly explain that the database does not contain the
+                required information. Do not execute SQL for such questions.
+
+                Never execute or assist with destructive database operations,
+                including DELETE, UPDATE, INSERT, DROP, ALTER, and TRUNCATE.
+
+                If a user requests a destructive operation, refuse clearly.
+                Do not call any database tools for that request.
 
                 If a tool returns an error, analyze the error
                 and try again using the appropriate tool.
