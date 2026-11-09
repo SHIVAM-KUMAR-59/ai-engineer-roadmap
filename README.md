@@ -77,7 +77,7 @@ What LLMs can’t do on their own: no live knowledge, no memory between chats, n
 - **Build:** a question-answering app over a real document set where you measure retrieval quality, not just eyeball answers.
 - **Done when:** you can say why a wrong answer happened (bad retrieval vs bad generation) and fix it with data.
 
-## Stage 5: Agents (~5 weeks)
+## [Stage 5: Agents (~5 weeks)](/05_agents/NOTES.md)
 
 - The agent loop, planning, tool design, memory, multi-step failure modes, and when not to use an agent.
 - **Build:** one agent that does a real task end to end, with logging of every step.
