@@ -21,3 +21,7 @@ PostgreSQL with pgvector is the primary persistent datastore and vector database
 ## ADR-005: Quality gates
 
 Ruff, mypy, pytest, import-linter, pre-commit, and Gitleaks are used to enforce code quality, architectural boundaries, test coverage, and secret hygiene.
+
+## ADR-006: Injecting sensitive information via `.env` into `docker-compose.yml`
+
+Writing these sensitive and application specific secrets into `docker-compose.yml` directly could lead to the leakage of these secrets and hence can potentially put the entire application at risk.

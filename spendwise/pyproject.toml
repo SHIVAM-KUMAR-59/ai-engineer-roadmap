@@ -37,6 +37,7 @@ python_version = "3.12"
 strict = true
 warn_unreachable = true
 show_error_codes = true
+mypy_path = "."
 
 [[tool.mypy.overrides]]
 module = [
@@ -46,6 +47,7 @@ module = [
 strict = true
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = [
@@ -60,3 +62,22 @@ addopts = [
 [tool.coverage.run]
 branch = true
 source = ["ai", "app"]
+
+
+[tool.importlinter]
+root_packages = ["ai", "app", "eval"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "AI and evaluation must remain independent of the application"
+type = "forbidden"
+source_modules = ["ai", "eval"]
+forbidden_modules = [
+    "app",
+    "fastapi",
+    "starlette",
+    "flask",
+    "django",
+    "sanic",
+    "aiohttp",
+]
