@@ -1,0 +1,56 @@
+
+name: Spendwise CI
+
+on:
+  push:
+    paths:
+      - "spendwise/**"
+      - ".github/workflows/spendwise-ci.yml"
+
+  pull_request:
+    paths:
+      - "spendwise/**"
+      - ".github/workflows/spendwise-ci.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Quality Checks
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: spendwise
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: spendwise/uv.lock
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run lint and architecture checks
+        run: make lint
+
+      - name: Run tests
+        run: make test
+
+      - name: Validate Docker Compose
+        run: |
+          cp .env.example .env
+          docker compose config --quiet

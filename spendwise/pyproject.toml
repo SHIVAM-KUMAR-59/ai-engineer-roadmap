@@ -1,0 +1,83 @@
+[project]
+name = "spendwise"
+version = "0.1.0"
+description = "Spendwise - AI-powered personal finance application"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.16",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.4",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+show_error_codes = true
+mypy_path = "."
+
+[[tool.mypy.overrides]]
+module = [
+    "ai.*",
+    "eval.*",
+]
+strict = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=ai",
+    "--cov=app",
+    "--cov-report=term-missing",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["ai", "app"]
+
+
+[tool.importlinter]
+root_packages = ["ai", "app", "eval"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "AI and evaluation must remain independent of the application"
+type = "forbidden"
+source_modules = ["ai", "eval"]
+forbidden_modules = [
+    "app",
+    "fastapi",
+    "starlette",
+    "flask",
+    "django",
+    "sanic",
+    "aiohttp",
+]
