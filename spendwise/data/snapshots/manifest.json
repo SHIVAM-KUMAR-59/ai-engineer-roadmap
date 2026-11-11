@@ -1,0 +1,20 @@
+{
+  "end_date": "2026-10-31",
+  "row_counts": {
+    "categories": 33,
+    "expenses": 682,
+    "recurring_truth": 57,
+    "users": 3
+  },
+  "seed": 1337,
+  "sha256": {
+    "categories.jsonl": "4e746abd472c16b37421eae0d6c54bf79c71f06d5a87751bb9ed13c7e41a9c7e",
+    "expenses.jsonl": "0bbb3d5965c0ff9974d070708abf5b461a3fdba021a2096241033a1c9bb51525",
+    "recurring_truth.jsonl": "6225b0bcc3ae902adfcc0cd0998d9e81f5498517024f8bcb2595fb028afd04b6",
+    "traps.json": "7b548bf4d8a51d744b91941828d31350f04e9bb76d52788fb39a5752aebd17fd",
+    "traps.md": "978109e09c2a5d4724a26bca703f0f0e1b176002fd4df614cee677d33467af68",
+    "users.jsonl": "4ac0f3103700d6d2668e2106b87ba2b6824de8b1657a1fb1cb132863056fdbf9"
+  },
+  "start_date": "2026-05-01",
+  "trap_count": 10
+}

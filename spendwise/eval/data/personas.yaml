@@ -1,0 +1,189 @@
+personas:
+  - id: student
+    name: Student
+    email: student@example.test
+    timezone: Asia/Kolkata
+
+    categories:
+      - Food
+      - Coffee and Tea
+      - Groceries
+      - Transport
+      - Subscriptions
+      - Entertainment
+      - Health
+      - Education
+      - Misc
+
+    catalog_share: 0.45
+
+    monthly_spend:
+      min_rupees: 8000
+      median_rupees: 11500
+      max_rupees: 15000
+
+    frequency:
+      average_expenses_per_day: 0.95
+      weekday_multiplier: 0.85
+      weekend_multiplier: 1.35
+      payday_multiplier: 1.5
+      payday_day: 5
+
+    category_weights:
+      Food: 30
+      Coffee and Tea: 18
+      Groceries: 10
+      Transport: 17
+      Subscriptions: 5
+      Entertainment: 7
+      Health: 3
+      Education: 5
+      Misc: 5
+
+    recurring_items:
+      - merchant: Spotify
+        category: Subscriptions
+        amount_rupees: 119
+        day_of_month: 5
+      - merchant: Netflix
+        category: Subscriptions
+        amount_rupees: 149
+        day_of_month: 5
+
+    empty_months: []
+
+  - id: salaried_professional
+    name: Salaried Professional
+    email: professional@example.test
+    timezone: Asia/Kolkata
+
+    categories:
+      - Food
+      - Coffee and Tea
+      - Groceries
+      - Transport
+      - Rent
+      - Utilities
+      - Subscriptions
+      - Shopping
+      - Entertainment
+      - Health
+      - Education
+      - Misc
+
+    catalog_share: 0.75
+
+    monthly_spend:
+      min_rupees: 35000
+      median_rupees: 48000
+      max_rupees: 65000
+
+    frequency:
+      average_expenses_per_day: 1.30
+      weekday_multiplier: 1.0
+      weekend_multiplier: 1.5
+      payday_multiplier: 1.8
+      payday_day: 1
+
+    category_weights:
+      Food: 12
+      Coffee and Tea: 7
+      Groceries: 15
+      Transport: 8
+      Rent: 25
+      Utilities: 8
+      Subscriptions: 4
+      Shopping: 8
+      Entertainment: 4
+      Health: 3
+      Education: 2
+      Misc: 4
+
+    recurring_items:
+      - merchant: Landlord
+        category: Rent
+        amount_rupees: 18000
+        day_of_month: 1
+      - merchant: Netflix
+        category: Subscriptions
+        amount_rupees: 499
+        day_of_month: 5
+      - merchant: Spotify
+        category: Subscriptions
+        amount_rupees: 119
+        day_of_month: 5
+      - merchant: Airtel
+        category: Utilities
+        amount_rupees: 799
+        day_of_month: 10
+      - merchant: Gym Membership
+        category: Health
+        amount_rupees: 1500
+        day_of_month: 5
+
+    empty_months: []
+
+  - id: freelancer
+    name: Freelancer
+    email: freelancer@example.test
+    timezone: Asia/Kolkata
+
+    categories:
+      - Food
+      - Coffee and Tea
+      - Groceries
+      - Transport
+      - Rent
+      - Utilities
+      - Subscriptions
+      - Shopping
+      - Entertainment
+      - Health
+      - Education
+      - Misc
+
+    catalog_share: 0.65
+
+    monthly_spend:
+      min_rupees: 20000
+      median_rupees: 45000
+      max_rupees: 80000
+
+    frequency:
+      average_expenses_per_day: 1.15
+      weekday_multiplier: 1.0
+      weekend_multiplier: 0.8
+      payday_multiplier: 1.0
+      payday_day: 10
+      irregularity: 0.65
+
+    category_weights:
+      Food: 10
+      Coffee and Tea: 12
+      Groceries: 8
+      Transport: 10
+      Rent: 8
+      Utilities: 5
+      Subscriptions: 12
+      Shopping: 7
+      Entertainment: 4
+      Health: 4
+      Education: 5
+      Misc: 15
+
+    recurring_items:
+      - merchant: Spotify
+        category: Subscriptions
+        amount_rupees: 119
+        day_of_month: 10
+      - merchant: WeWork
+        category: Misc
+        amount_rupees: 3000
+        day_of_month: 10
+      - merchant: Netflix
+        category: Subscriptions
+        amount_rupees: 499
+        day_of_month: 10
+
+    empty_months:
+      - "2026-08"
