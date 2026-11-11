@@ -24,21 +24,21 @@ redis-health:
 
 # Code quality
 lint:
-	uv run ruff check ai app eval tests
-	uv run ruff format --check ai app eval tests
+	uv run ruff check ai app eval __tests__
+	uv run ruff format --check ai app eval __tests__
 	uv run mypy ai eval
 	uv run lint-imports
 
 format:
-	uv run ruff format ai app eval tests
-	uv run ruff check --fix ai app eval tests
+	uv run ruff format ai app eval __tests__
+	uv run ruff check --fix ai app eval __tests__
 
 typecheck:
 	uv run mypy ai eval
 
 # Tests
 test:
-	uv run pytest tests
+	uv run pytest
 
 eval:
 	@echo "Evaluation runner will be implemented in a later phase."

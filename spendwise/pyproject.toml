@@ -3,7 +3,12 @@ name = "spendwise"
 version = "0.1.0"
 description = "Spendwise - AI-powered personal finance application"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "pydantic-settings>=2.16.2",
+    "sqlalchemy[asyncio]>=2.1.8",
+]
 
 [dependency-groups]
 dev = [
@@ -11,6 +16,7 @@ dev = [
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1.post1",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.4",
 ]
@@ -48,7 +54,7 @@ strict = true
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["tests"]
+testpaths = ["__tests__", "app"]
 python_files = ["test_*.py"]
 addopts = [
     "-ra",
