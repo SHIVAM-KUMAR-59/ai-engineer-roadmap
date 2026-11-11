@@ -46,3 +46,20 @@ eval:
 # Git hooks
 precommit:
 	uv run pre-commit run --config "$$(pwd)/.pre-commit-config.yaml" --files $$(git -C .. ls-files --cached --others --exclude-standard -- spendwise/)
+
+
+# Alembic
+migrate:
+	uv run alembic upgrade head
+
+migrate-downgrade:
+	uv run alembic downgrade -1
+
+migrate-downgrade-all:
+	uv run alembic downgrade base
+
+migrate-history:
+	uv run alembic history
+
+migrate-check:
+	uv run alembic check
