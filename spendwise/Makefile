@@ -1,6 +1,8 @@
 
 .PHONY: up down reset-db ps db-health redis-health
 .PHONY: lint test format typecheck eval precommit
+.PHONY: migrate migrate-downgrade migrate-downgrade-all migrate-history migrate-check
+.PHONY: generate load data data-reset
 
 # Infrastructure
 up:
@@ -63,3 +65,16 @@ migrate-history:
 
 migrate-check:
 	uv run alembic check
+
+# Synthetic dataset
+generate:
+	uv run python generate_dataset.py
+
+load:
+	uv run python -m app.db.loader
+
+data: generate
+	uv run python -m app.db.loader
+
+data-reset: generate
+	uv run python -m app.db.loader --reset
