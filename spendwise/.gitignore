@@ -5,6 +5,10 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+node_modules/
+.next/
+out/
+.turbo/
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/
@@ -17,6 +21,7 @@ build/
 .env
 .env.*
 !.env.example
+!**/.env.example
 
 # IDE
 .idea/
@@ -25,6 +30,7 @@ build/
 
 # Logs
 *.log
+traces/
 
 # OS
 Thumbs.db

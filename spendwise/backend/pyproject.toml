@@ -1,0 +1,58 @@
+[project]
+name = "spendwise-backend"
+version = "0.1.0"
+description = "Spendwise Lite - AI-powered personal expense tracker"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "pydantic-settings",
+    "sqlalchemy[asyncio]",
+    "asyncpg",
+    "httpx",
+    "spendwise-ai",
+    "alembic>=1.20.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+]
+extend-ignore = ["B008"]
+per-file-ignores = { "../eval/questions.py" = ["E501"] }
+
+[tool.uv.sources]
+spendwise-ai = { path = "../ai", editable = true }
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_default_fixture_loop_scope = "function"
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+
