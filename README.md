@@ -83,7 +83,7 @@ What LLMs can’t do on their own: no live knowledge, no memory between chats, n
 - **Build:** one agent that does a real task end to end, with logging of every step.
 - **Done when:** you know why agents fail (looping, tool misuse, context drift) and have handled each in code.
 
-## Stage 6: Evals and observability (~3 weeks)
+## [Stage 6: Evals and observability (~3 weeks)](/06_evals_and_observability/NOTES.md)
 
 - Golden datasets, LLM-as-judge and its biases, regression testing, tracing, cost and latency tracking.
 - **Apply:** add an eval suite to your Stage 4 and Stage 5 projects.
