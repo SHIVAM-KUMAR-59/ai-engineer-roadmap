@@ -10,8 +10,6 @@ Spendwise Lite is a local, single-user expense tracker with a natural-language s
 - Receive validated answer data, supporting records, execution steps, token/cost metadata, and an inspectable replay trace.
 - Run locally with PostgreSQL 17 in Docker Compose; Groq is optional for local deterministic question handling and required for Groq tool planning and structured wording.
 
-Screenshots: add a dashboard capture under `docs/screenshots/` after running the app. The interface is responsive and shows only backend-provided spending data.
-
 ## Architecture
 
 ```text
